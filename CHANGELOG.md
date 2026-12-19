@@ -4,6 +4,9 @@ Every published version of LYRIX, newest first. The release workflow copies the 
 version into the update screen, and the app shows them under About > What's new.
 Write one short, plain line per change, starting with "- ".
 
+## 1.0.1 - 2026-12-19
+- Practice update: checks that LYRIX can update itself. Nothing else changed.
+
 ## 1.0.0 - 2026-12-19
 - Search and play any song on YouTube, including brand-new releases and Sinhala songs.
 - One-tap slowed + reverb, plus Nightcore, Deep bass and 8D presets and a sound pad to fine-tune.
