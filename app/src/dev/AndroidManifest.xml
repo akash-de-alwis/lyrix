@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LYRIX Dev only: lets the emulator fetch test updates from the PC over plain http (127.0.0.1). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:networkSecurityConfig="@xml/dev_network" />
+</manifest>

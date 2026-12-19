@@ -1,0 +1,3 @@
+# Other places that hold the same files as the GitHub release, one https base address per line.
+# The app tries "<base>/update.json" and "<base>/lyrix-<version>.apk" when GitHub fails.
+# Empty for now. See UPDATING.md > "If GitHub removes the releases repository".

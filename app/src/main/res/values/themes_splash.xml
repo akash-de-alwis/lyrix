@@ -1,0 +1,55 @@
+<resources>
+    <!-- The splash screen background in each palette's colours (the logo on it is always the original, static one). Android remembers the chosen one for the next
+         start (Android 12+; older phones always show the default). ".Black" = Pure black background. -->
+    <style name="Theme.Aura.Starting.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+    <style name="Theme.Aura.Starting.Emerald">
+        <item name="windowSplashScreenBackground">#FF0E0E0E</item>
+    </style>
+    <style name="Theme.Aura.Starting.Emerald.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+    <style name="Theme.Aura.Starting.Crimson">
+        <item name="windowSplashScreenBackground">#FF080808</item>
+    </style>
+    <style name="Theme.Aura.Starting.Crimson.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+    <style name="Theme.Aura.Starting.Cobalt">
+        <item name="windowSplashScreenBackground">#FF05060F</item>
+    </style>
+    <style name="Theme.Aura.Starting.Cobalt.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+    <style name="Theme.Aura.Starting.NeonPop">
+        <item name="windowSplashScreenBackground">#FF000000</item>
+    </style>
+    <style name="Theme.Aura.Starting.NeonPop.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+    <style name="Theme.Aura.Starting.Sunset">
+        <item name="windowSplashScreenBackground">#FF120A08</item>
+    </style>
+    <style name="Theme.Aura.Starting.Sunset.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+    <style name="Theme.Aura.Starting.Ocean">
+        <item name="windowSplashScreenBackground">#FF07131B</item>
+    </style>
+    <style name="Theme.Aura.Starting.Ocean.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+    <style name="Theme.Aura.Starting.Amber">
+        <item name="windowSplashScreenBackground">#FF0F0C05</item>
+    </style>
+    <style name="Theme.Aura.Starting.Amber.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+    <style name="Theme.Aura.Starting.Rose">
+        <item name="windowSplashScreenBackground">#FF12080D</item>
+    </style>
+    <style name="Theme.Aura.Starting.Rose.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+</resources>

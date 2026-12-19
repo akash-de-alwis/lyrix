@@ -1,0 +1,884 @@
+<resources>
+    <!-- Change this one line to rename the app. -->
+    <string name="app_name">LYRIX</string>
+
+    <!-- Bottom bar -->
+    <string name="tab_home">Home</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_library">Your Library</string>
+    <string name="tab_create">Create</string>
+    <string name="create_playlist_hint">Build a playlist with songs you love</string>
+    <string name="create_import_hint">Bring your playlists over from an Exportify CSV file</string>
+
+    <!-- Home -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_night">Good night</string>
+    <!-- "Good evening, Nimal" -->
+    <string name="greeting_with_name">%1$s, %2$s</string>
+    <string name="home_recently_played">Recently played</string>
+    <string name="home_new_sinhala">New Sinhala songs</string>
+    <string name="home_new_sinhala_tag">Fresh Sinhala songs</string>
+    <string name="home_trending">Trending</string>
+    <string name="home_trending_tag">Top songs right now</string>
+    <string name="home_new_releases">New releases</string>
+    <string name="home_new_releases_tag">Fresh English songs</string>
+    <string name="home_empty_title">Nothing to show yet</string>
+    <string name="home_empty_message">Play a few songs and your favourites will start showing up here.</string>
+
+    <!-- Search -->
+    <string name="search_hint">What do you want to play?</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_browse_all">Browse all</string>
+    <string name="search_no_results_title">No results for “%1$s”</string>
+    <string name="search_no_results_message">Check the spelling, or try fewer or different words.</string>
+    <string name="search_result_subtitle">%1$s · %2$s</string>
+    <string name="search_album_subtitle">Album · %1$s</string>
+    <string name="search_playlist_subtitle">Playlist · %1$s</string>
+    <string name="search_filter_songs">Songs</string>
+    <string name="search_filter_artists">Artists</string>
+    <string name="search_filter_albums">Albums</string>
+    <string name="search_filter_playlists">Playlists</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_recent_clear">Clear all</string>
+    <string name="search_cancel">Cancel</string>
+    <string name="search_recent_empty_title">Nothing searched yet</string>
+    <string name="search_recent_empty_message">Songs and artists you search for will show up here.</string>
+    <string name="search_recent_remove">Remove “%1$s” from recent searches</string>
+    <string name="search_fill_in">Put “%1$s” in the search box</string>
+
+    <!-- Library -->
+    <string name="library_title">Your Library</string>
+    <string name="library_filter_downloaded">Downloaded</string>
+    <string name="library_filter_playlists">Playlists</string>
+    <string name="library_filter_artists">Artists</string>
+    <string name="library_filter_albums">Albums</string>
+    <string name="library_liked_songs">Liked Songs</string>
+    <plurals name="library_liked_songs_count">
+        <item quantity="one">Playlist · %d song</item>
+        <item quantity="other">Playlist · %d songs</item>
+    </plurals>
+    <plurals name="library_playlist_subtitle">
+        <item quantity="one">Playlist · %d song</item>
+        <item quantity="other">Playlist · %d songs</item>
+    </plurals>
+    <string name="library_artist_subtitle">Artist</string>
+    <string name="library_recently_played">Recently played</string>
+    <plurals name="library_history_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <string name="library_empty_playlists_title">No playlists yet</string>
+    <string name="library_empty_playlists_message">Make one with the + button, or tap ⋯ on any song and choose “Add to playlist”.</string>
+    <string name="library_empty_artists_title">No artists yet</string>
+    <string name="library_empty_artists_message">Artists you like or play show up here.</string>
+    <string name="library_empty_albums_title">No albums yet</string>
+    <string name="library_empty_albums_message">Albums of songs you like or play show up here. LYRIX finds them in the background, so new ones can take a minute.</string>
+
+    <!-- Pages: artist, album, playlist, liked songs, history -->
+    <string name="artist_top_songs">Top songs</string>
+    <string name="artist_albums">Albums</string>
+    <string name="artist_empty_title">Nothing found for this artist</string>
+    <string name="artist_empty_message">YouTube didn\'t return any songs or albums for them. Try searching for a song instead.</string>
+    <string name="collection_album">Album</string>
+    <string name="collection_playlist">Playlist</string>
+    <string name="collection_empty_title">No songs here</string>
+    <string name="collection_empty_message">This album or playlist is empty on YouTube.</string>
+    <string name="liked_empty_title">No liked songs yet</string>
+    <string name="liked_empty_message">Tap the heart on any song and it will be saved here.</string>
+    <string name="history_empty_title">Nothing played yet</string>
+    <string name="history_empty_message">Songs you listen to show up here.</string>
+    <plurals name="song_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <plurals name="history_play_count">
+        <item quantity="one">played once</item>
+        <item quantity="other">played %d times</item>
+    </plurals>
+
+    <!-- Playlists -->
+    <string name="playlist_new">New playlist</string>
+    <string name="playlist_create">Create playlist</string>
+    <string name="playlist_name_hint">Playlist name</string>
+    <string name="playlist_options">Playlist options</string>
+    <string name="playlist_rename">Rename playlist</string>
+    <string name="playlist_delete">Delete playlist</string>
+    <string name="playlist_delete_title">Delete “%1$s”?</string>
+    <string name="playlist_delete_message">It’s removed from your library. The songs themselves stay on YouTube.</string>
+    <string name="playlist_empty_title">Let’s find something for your playlist</string>
+    <string name="playlist_remove_song">Remove from this playlist</string>
+    <string name="playlist_removed_song">Removed from playlist</string>
+    <string name="playlist_added_to">Added to %1$s</string>
+    <string name="playlist_already_in">Already in %1$s</string>
+
+    <!-- Player -->
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_loading">Loading</string>
+    <string name="player_couldnt_play">Couldn\'t play “%1$s”</string>
+    <string name="player_couldnt_play_generic">Couldn\'t play this song</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="player_expand">Open player</string>
+    <string name="player_collapse">Close player</string>
+    <string name="player_now_playing">Now playing</string>
+    <string name="player_position">%1$d of %2$d</string>
+    <string name="player_more">More options</string>
+    <string name="player_like">Add to Liked Songs</string>
+    <string name="player_unlike">Remove from Liked Songs</string>
+    <string name="player_queue">Queue</string>
+    <string name="player_share">Share</string>
+    <string name="player_next">Next song</string>
+    <string name="player_previous">Previous song</string>
+    <string name="player_shuffle_on">Shuffle is off. Tap to shuffle</string>
+    <string name="player_shuffle_off">Shuffle is on. Tap to stop shuffling</string>
+    <string name="player_repeat_off">Repeat is off. Tap to repeat the queue</string>
+    <string name="player_repeat_all">Repeating the queue. Tap to repeat this song</string>
+    <string name="player_repeat_one">Repeating this song. Tap to turn repeat off</string>
+    <string name="player_seek">Song position</string>
+    <string name="player_up_next">Up next</string>
+    <string name="player_up_next_none">Nothing up next</string>
+    <string name="player_playing_from_playlist">Playing from playlist</string>
+    <string name="player_playing_from_album">Playing from album</string>
+    <string name="player_playing_from_artist">Playing from artist</string>
+    <string name="player_playing_from_library">Playing from your library</string>
+    <string name="player_playing_from_mix">Playing from mix</string>
+    <string name="player_playing_from_search">Playing from search</string>
+    <string name="player_playing_from_radio">Playing from radio</string>
+    <string name="player_playing_from_home">Playing from Home</string>
+    <string name="player_playing_from_category">Playing from category</string>
+    <string name="genre_page_detail">Top songs on YouTube Music</string>
+    <string name="player_search_source">“%1$s”</string>
+    <string name="player_radio_source">%1$s radio</string>
+    <string name="player_open_queue">Open queue</string>
+    <string name="player_up_next_empty_hint">When the queue ends, Keep playing adds similar songs (Settings → Playback).</string>
+    <string name="player_more_below">More below: lyrics, up next and the artist</string>
+    <string name="lyrics_card_more">More</string>
+    <string name="lyrics_card_open">Show full lyrics</string>
+    <string name="artist_card_title">About the artist</string>
+    <string name="artist_card_subscribers">%1$s monthly audience on YouTube Music</string>
+    <string name="artist_card_view">View artist</string>
+    <string name="artist_card_wikipedia">From Wikipedia</string>
+    <string name="artist_card_show_more">Show more</string>
+    <string name="artist_card_show_less">Show less</string>
+    <string name="effects_short_slowed">Slowed</string>
+    <string name="effects_short_nightcore">Nightcore</string>
+    <string name="effects_short_deep_bass">Bass</string>
+    <string name="effects_short_8d">8D</string>
+    <string name="effects_short_custom">Custom</string>
+    <string name="effects_snack_on">%1$s on</string>
+    <string name="effects_snack_off">%1$s off</string>
+    <string name="effects_toggle_compact_on">%1$s is on. Tap to turn it off. Long-press or swipe up for settings</string>
+    <string name="effects_toggle_compact_off">%1$s is off. Tap to turn it on. Long-press or swipe up for settings</string>
+
+    <!-- Queue -->
+    <string name="queue_title">Queue</string>
+    <plurals name="queue_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <string name="queue_clear">Clear</string>
+    <string name="queue_section_played">Played</string>
+    <string name="queue_cleared">Queue cleared</string>
+    <string name="queue_empty_title">Nothing up next</string>
+    <string name="queue_empty_message">Tap ⋯ on any song and choose “Play next” or “Add to queue”.</string>
+    <string name="queue_drag">Drag to move %1$s</string>
+    <string name="queue_remove">Remove from queue</string>
+
+    <!-- Song options -->
+    <string name="song_more_options">More options for %1$s</string>
+    <string name="song_play_next">Play next</string>
+    <string name="song_add_to_queue">Add to queue</string>
+    <string name="song_queued_next">Will play next</string>
+    <string name="song_queued_end">Added to queue</string>
+    <string name="song_add_to_playlist">Add to playlist</string>
+    <string name="song_go_to_artist">Go to artist</string>
+    <string name="song_share">Share link</string>
+    <string name="song_liked">Added to Liked Songs</string>
+    <string name="song_unliked">Removed from Liked Songs</string>
+
+    <!-- Plain-language errors -->
+    <string name="error_no_internet_title">No internet connection</string>
+    <string name="error_no_internet_message">Turn on Wi-Fi or mobile data, then try again.</string>
+    <string name="error_unavailable_title">Video unavailable</string>
+    <string name="error_unavailable_message">This song was removed from YouTube, made private, or isn\'t available in your country.</string>
+    <string name="error_age_title">Age-restricted</string>
+    <string name="error_age_message">YouTube only plays this one for signed-in adults, so LYRIX can\'t play it. Try another version of the song.</string>
+    <string name="error_blocked_title">YouTube is busy</string>
+    <string name="error_blocked_message">YouTube is limiting requests right now. Wait a few minutes and try again.</string>
+    <string name="error_extractor_title">YouTube changed something</string>
+    <string name="error_extractor_message">LYRIX couldn\'t read this from YouTube. Try again; if it keeps happening, the app needs an update.</string>
+
+    <!-- Error state -->
+    <string name="error_title">Something went wrong</string>
+    <string name="error_message">We couldn\'t load this right now. Check your connection and try again.</string>
+    <string name="action_try_again">Try again</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_play_all">Play</string>
+    <string name="action_shuffle">Shuffle</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_create">Create</string>
+
+    <!-- Slowed + reverb (sound effects) -->
+    <string name="effects_title">Sound effects</string>
+    <string name="effects_preset_slowed">Slowed + reverb</string>
+    <string name="effects_preset_nightcore">Nightcore</string>
+    <string name="effects_preset_deep_bass">Deep bass</string>
+    <string name="effects_preset_8d">8D</string>
+    <string name="effects_preset_custom">Custom</string>
+    <string name="effects_on">On</string>
+    <string name="effects_off">Off</string>
+    <string name="effects_toggle_on">%1$s is on. Tap to turn it off. Long-press for settings</string>
+    <string name="effects_toggle_off">%1$s is off. Tap to turn it on. Long-press for settings</string>
+    <string name="effects_open_settings">Sound effect settings</string>
+    <string name="effects_badge">Sound effect on</string>
+    <string name="effects_presets">Presets</string>
+    <string name="effects_speed">Speed</string>
+    <string name="effects_reverb">Reverb amount</string>
+    <string name="effects_room">Room size</string>
+    <string name="effects_damping">Damping</string>
+    <string name="effects_width">Stereo width</string>
+    <string name="effects_fine_tune">Fine-tune</string>
+    <string name="effects_fine_tune_show">Show fine-tune settings</string>
+    <string name="effects_fine_tune_hide">Hide fine-tune settings</string>
+    <string name="effects_reset">Reset</string>
+    <string name="effects_speed_value">%1$s×</string>
+    <string name="effects_percent">%1$d%%</string>
+    <string name="effects_apply_to">Apply to</string>
+    <string name="effects_scope_all">All songs</string>
+    <string name="effects_scope_song">Only this song</string>
+    <string name="effects_scope_all_hint">Stays on for every song.</string>
+    <string name="effects_scope_song_hint">The next song plays normally.</string>
+    <string name="effects_loading">Loading your sound settings…</string>
+    <string name="effects_nothing_playing">Play a song to hear the effect. Your settings are saved.</string>
+    <!-- Phase 9E: the XY sound pad and preset cards. -->
+    <string name="effects_pad_speed_caption">Speed</string>
+    <string name="effects_pad_reverb_caption">Reverb</string>
+    <string name="effects_pad_axis_speed">Speed →</string>
+    <string name="effects_pad_axis_reverb">Reverb ↑</string>
+    <string name="effects_pad_description">Sound pad. Left to right is speed, bottom to top is reverb. Speed %1$s, reverb %2$s.</string>
+    <string name="effects_pad_hint">You can also use the Speed and Reverb amount sliders under Fine-tune.</string>
+    <string name="effects_pad_faster">Faster</string>
+    <string name="effects_pad_slower">Slower</string>
+    <string name="effects_pad_more_reverb">More reverb</string>
+    <string name="effects_pad_less_reverb">Less reverb</string>
+    <string name="effects_caption_slowed">lush</string>
+    <string name="effects_caption_nightcore">bright</string>
+    <string name="effects_caption_deep_bass">heavy</string>
+    <string name="effects_caption_8d">orbit</string>
+    <string name="effects_caption_custom">your mix</string>
+    <string name="effects_reset_one">Reset %1$s</string>
+    <string name="effects_edit_value">Type a value for %1$s</string>
+    <string name="effects_8d_hint">The sound circles around your head. Best with headphones.</string>
+    <string name="effects_notification_on">Slowed + reverb: on</string>
+    <string name="effects_notification_off">Slowed + reverb: off</string>
+
+    <!-- Wi-Fi only -->
+    <string name="error_wifi_only_title">Wi-Fi only is on</string>
+    <string name="error_wifi_only_message">You\'re on mobile data. Connect to Wi-Fi, or turn off “Stream on Wi-Fi only” in Settings.</string>
+
+    <!-- Lyrics -->
+    <string name="lyrics_title">Lyrics</string>
+    <string name="lyrics_open">Show lyrics</string>
+    <string name="lyrics_close">Hide lyrics</string>
+    <string name="lyrics_seek_here">Play from this line</string>
+    <string name="lyrics_preview_loading">Looking for lyrics…</string>
+    <string name="lyrics_preview_none">No lyrics for this song</string>
+    <string name="lyrics_preview_error">Couldn\'t load lyrics</string>
+    <string name="lyrics_none_title">No lyrics for this one</string>
+    <string name="lyrics_none_message">The lyrics library doesn\'t have the words to this song yet. Enjoy the music!</string>
+    <string name="lyrics_instrumental_title">Instrumental</string>
+    <string name="lyrics_instrumental_message">No words in this one, just music.</string>
+    <string name="lyrics_not_synced">These lyrics don\'t follow the song</string>
+
+    <!-- Sleep timer -->
+    <string name="sleep_title">Sleep timer</string>
+    <string name="sleep_subtitle">The music fades out gently, then stops.</string>
+    <string name="sleep_stop_in">Stop the music in</string>
+    <string name="sleep_change">Change the timer</string>
+    <plurals name="sleep_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="sleep_one_hour">1 hour</string>
+    <string name="sleep_end_of_song">End of this song</string>
+    <string name="sleep_turn_off">Turn off timer</string>
+    <string name="sleep_hint">Keeps working with the screen off or the app closed.</string>
+    <string name="sleep_dial_left">left</string>
+    <string name="sleep_dial_end_of_song">End of song</string>
+    <string name="sleep_dial_then_stop">then the music stops</string>
+    <string name="sleep_chip_end_of_song">End of song</string>
+    <string name="sleep_chip_description">Sleep timer: %1$s. Tap to change</string>
+
+    <!-- Equalizer -->
+    <string name="eq_title">Equalizer</string>
+    <string name="eq_subtitle">Shapes the sound of every song.</string>
+    <string name="eq_loading">Checking your phone\'s equalizer…</string>
+    <string name="eq_unsupported">Your phone doesn\'t let apps use its equalizer, so this isn\'t available here.</string>
+    <string name="eq_presets">Presets</string>
+    <string name="eq_custom">Custom</string>
+    <string name="eq_drag_hint">Drag a dot up or down to shape your own sound.</string>
+    <string name="eq_bass">Bass boost</string>
+    <string name="eq_loudness">Loudness boost</string>
+    <string name="eq_loudness_hint">Makes quiet songs louder. Very high levels can make loud songs crackle.</string>
+    <string name="eq_db">%1$s dB</string>
+    <string name="eq_curve_description">Equalizer curve. Drag a band up or down to change it.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_playback">Playback</string>
+    <string name="settings_section_sound">Sound</string>
+    <string name="settings_section_streaming">Streaming</string>
+    <string name="settings_section_storage">Storage</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_off">Off</string>
+    <string name="settings_seconds">%d s</string>
+    <string name="settings_crossfade">Crossfade</string>
+    <string name="settings_crossfade_off">Off: songs follow each other with no gap</string>
+    <string name="settings_crossfade_on">The end of each song blends into the next</string>
+    <string name="settings_keep_playing">Keep playing when the queue ends</string>
+    <string name="settings_sleep_end_of_song">Stops at the end of this song</string>
+    <string name="settings_sleep_minutes_left">Stops in about %d min</string>
+    <string name="settings_eq_on_preset">On · %1$s</string>
+    <string name="settings_eq_on_custom">On · Custom</string>
+    <string name="settings_quality">Audio quality</string>
+    <string name="settings_quality_hint">Changes apply from the next song.</string>
+    <string name="quality_low">Low</string>
+    <string name="quality_normal">Normal</string>
+    <string name="quality_high">High</string>
+    <string name="quality_low_hint">About 50 kbps. Uses about 1.5 MB per song.</string>
+    <string name="quality_normal_hint">About 70 kbps. Sounds fine on most earphones; about 2.5 MB per song.</string>
+    <string name="quality_high_hint">The best YouTube has (about 130–160 kbps). About 5 MB per song.</string>
+    <string name="settings_save_data">Save data on mobile networks</string>
+    <string name="settings_save_data_hint">Uses Low quality when you\'re not on Wi-Fi.</string>
+    <string name="settings_wifi_only">Stream on Wi-Fi only</string>
+    <string name="settings_wifi_only_hint">Music won\'t play over mobile data.</string>
+
+    <!-- Storage -->
+    <string name="storage_title">Storage used</string>
+    <string name="storage_total">%1$s in total</string>
+    <string name="storage_images">Song covers and pictures</string>
+    <string name="storage_lyrics">Saved lyrics</string>
+    <string name="storage_other">Other temporary files</string>
+    <string name="storage_library">Your likes, playlists and settings</string>
+    <string name="storage_error">Couldn\'t measure the storage.</string>
+    <string name="storage_clear">Clear cache</string>
+    <string name="storage_clear_hint">Your likes, playlists and history are never cleared.</string>
+    <string name="storage_clear_title">Clear the cache?</string>
+    <string name="storage_clear_message">Frees %1$s of covers, lyrics and temporary files. They come back when needed. Likes, playlists and history stay.</string>
+    <string name="storage_cleared">Cache cleared. Freed %1$s</string>
+
+    <!-- About -->
+    <string name="about_title">About LYRIX</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="logo_description">LYRIX logo</string>
+    <string name="logo_working">Working on it</string>
+    <string name="about_tagline">A personal music player with slowed + reverb, synced lyrics and Sinhala songs.</string>
+    <string name="about_sources">Where things come from</string>
+    <string name="about_music">Music</string>
+    <string name="about_music_detail">YouTube, read with NewPipe Extractor (free and open source).</string>
+    <string name="about_lyrics">Lyrics</string>
+    <string name="about_lyrics_detail">LRCLIB (lrclib.net), a free lyrics library.</string>
+    <string name="about_fonts">Fonts</string>
+    <string name="about_fonts_detail">Plus Jakarta Sans and Noto Sans Sinhala (SIL Open Font License).</string>
+    <string name="about_icons">Icons</string>
+    <string name="about_icons_detail">Phosphor Icons by Helena Zhang and Tobias Fried (MIT License).</string>
+    <string name="about_built_with">Made with</string>
+    <string name="about_built_with_detail">Kotlin, Jetpack Compose, Media3, Room and Coil.</string>
+    <string name="about_disclaimer">LYRIX is an independent, open source app. It isn\'t made by, or connected to, YouTube or LRCLIB.</string>
+
+    <!-- Downloads (Phase 7) -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_channel">Downloads</string>
+    <string name="downloads_channel_hint">Progress of songs being saved for offline listening</string>
+    <string name="downloads_notification_title">Downloading %1$d of %2$d</string>
+    <string name="downloads_notification_starting">Getting ready…</string>
+    <plurals name="downloads_finished">
+        <item quantity="one">%d song downloaded</item>
+        <item quantity="other">%d songs downloaded</item>
+    </plurals>
+    <plurals name="downloads_failed_count">
+        <item quantity="one">%d download failed</item>
+        <item quantity="other">%d downloads failed</item>
+    </plurals>
+    <string name="download">Download</string>
+    <string name="download_all">Download all</string>
+    <string name="download_remove">Remove download</string>
+    <string name="download_cancel">Cancel download</string>
+    <string name="download_pause">Pause</string>
+    <string name="download_resume">Resume</string>
+    <string name="download_retry">Try again</string>
+    <string name="download_pause_all">Pause all</string>
+    <string name="download_resume_all">Resume all</string>
+    <string name="download_started">Downloading</string>
+    <plurals name="download_started_many">
+        <item quantity="one">Downloading %d song</item>
+        <item quantity="other">Downloading %d songs</item>
+    </plurals>
+    <string name="download_removed">Download removed</string>
+    <string name="download_already">Already downloaded</string>
+    <string name="download_in_progress_title">Downloading</string>
+    <string name="download_not_finished">Not finished</string>
+    <string name="download_done_section">Downloaded</string>
+    <string name="download_state_queued">Waiting…</string>
+    <string name="download_state_waiting_wifi">Waiting for Wi-Fi</string>
+    <string name="download_state_waiting_internet">Waiting for internet</string>
+    <string name="download_state_paused">Paused · %1$s</string>
+    <string name="download_state_progress">%1$s of %2$s</string>
+    <string name="download_state_starting">Starting…</string>
+    <string name="download_problem_no_internet">Lost the connection</string>
+    <string name="download_problem_no_space">Phone storage is full. Free up some space, then tap retry</string>
+    <string name="download_problem_limit">Download limit reached. Raise it in Settings, or remove a few downloads</string>
+    <string name="download_problem_unavailable">Song not available on YouTube</string>
+    <string name="download_problem_age">Age-restricted on YouTube</string>
+    <string name="download_problem_blocked">YouTube is busy right now. Try again in a few minutes</string>
+    <string name="download_problem_extractor">YouTube changed something; try later</string>
+    <string name="download_problem_unknown">Something went wrong. Tap retry</string>
+    <string name="downloads_summary">%1$s · %2$s</string>
+    <plurals name="downloads_song_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <string name="downloads_empty_title">No downloads yet</string>
+    <string name="downloads_empty_message">Tap the download button on a song, album or playlist to listen without internet.</string>
+    <string name="downloads_offline_empty_title">Nothing downloaded</string>
+    <string name="downloads_offline_empty_message">You\'re offline. Songs you download play here without internet.</string>
+    <string name="downloads_remove_all_title">Remove these downloads?</string>
+    <string name="downloads_remove_collection_message">The songs stay in your library, but need internet to play.</string>
+    <string name="action_remove">Remove</string>
+    <string name="library_downloads">Downloads</string>
+    <plurals name="library_downloads_count">
+        <item quantity="one">%d song · plays offline</item>
+        <item quantity="other">%d songs · play offline</item>
+    </plurals>
+    <string name="library_downloads_none">Listen without internet</string>
+    <string name="library_downloaded_songs">Downloaded songs</string>
+
+    <!-- Offline mode -->
+    <string name="offline_banner">You\'re offline · showing downloads and your playlists</string>
+    <string name="offline_not_downloaded">Not downloaded. Connect to the internet to play it.</string>
+    <string name="offline_nothing_downloaded">None of these songs are downloaded</string>
+    <string name="offline_needs_internet">This needs an internet connection</string>
+    <string name="offline_badge">Offline</string>
+
+    <!-- Settings: downloads -->
+    <string name="settings_section_downloads">Downloads</string>
+    <string name="settings_download_wifi_only">Download on Wi-Fi only</string>
+    <string name="settings_download_wifi_only_hint">On mobile data, downloads wait until you\'re on Wi-Fi</string>
+    <string name="settings_download_quality">Download quality</string>
+    <string name="settings_download_quality_hint">Applies to new downloads</string>
+    <string name="settings_download_limit">Storage limit for downloads</string>
+    <string name="settings_download_limit_none">No limit</string>
+    <string name="settings_download_limit_hint">Downloads stop when they reach this size</string>
+    <string name="settings_downloads_used">Downloads use %1$s</string>
+    <string name="settings_downloads_delete_all">Delete all downloads</string>
+    <string name="settings_downloads_delete_all_title">Delete all downloads?</string>
+    <string name="settings_downloads_delete_all_message">Frees %1$s. The songs stay in your likes and playlists, but need internet to play.</string>
+    <string name="settings_downloads_deleted">All downloads deleted</string>
+    <string name="settings_downloads_free">%1$s free on this phone</string>
+    <string name="storage_downloads">Downloaded songs</string>
+
+    <!-- Phase 8: autoplay and radio -->
+    <string name="song_start_radio">Start radio</string>
+    <string name="radio_starting">Starting radio based on “%1$s”</string>
+    <string name="radio_failed">Couldn’t start the radio. Check your connection and try again.</string>
+    <string name="settings_keep_playing_hint">When your queue ends, keep playing similar songs</string>
+
+    <!-- Phase 8: Home mixes -->
+    <string name="home_made_for_you">Made for you</string>
+    <string name="home_made_for_you_tag">Mixed from what you play and like · new every day</string>
+    <string name="mix_daily_title">Daily Mix %1$d</string>
+    <string name="mix_because_title">Because you listened to %1$s</string>
+    <string name="mix_because_like_title">Because you like %1$s</string>
+    <string name="mix_artists_more">%1$s and more</string>
+    <string name="mix_building">Making your mixes…</string>
+    <string name="mix_hint_title">Your mixes are on the way</string>
+    <string name="mix_hint_message">Play and like a few songs, and LYRIX will make Daily Mixes just for you.</string>
+    <string name="mix_page_detail">Made for you · updated daily</string>
+    <string name="mix_gone_title">This mix was updated</string>
+    <string name="mix_gone_message">Today’s mixes are on Home.</string>
+
+    <!-- Phase 8: Spotify import -->
+    <string name="import_title">Import from Spotify</string>
+    <string name="import_settings_hint">Bring in playlists exported with Exportify</string>
+    <string name="import_pick">Choose CSV files</string>
+    <string name="import_reading">Reading files…</string>
+    <string name="import_rejected_not_csv">“%1$s” isn’t an Exportify playlist file</string>
+    <string name="import_rejected_empty">“%1$s” has no songs in it</string>
+    <string name="import_rejected_big">“%1$s” is too big (more than 10,000 songs)</string>
+    <string name="import_read_failed">Couldn’t open that file. Make sure it’s a CSV from Exportify</string>
+    <plurals name="import_added">
+        <item quantity="one">Finding the songs of %d playlist on YouTube…</item>
+        <item quantity="other">Finding the songs of %d playlists on YouTube…</item>
+    </plurals>
+    <string name="import_progress">%1$d of %2$d songs</string>
+    <string name="import_status_matching">Finding songs on YouTube · %1$d of %2$d</string>
+    <string name="import_eta">About %1$d min left</string>
+    <string name="import_eta_soon">Almost done</string>
+    <string name="import_waiting_internet">Waiting for internet. It continues by itself.</string>
+    <string name="import_waiting_youtube">YouTube asked us to slow down. It continues by itself in a minute or two.</string>
+    <plurals name="import_to_check">
+        <item quantity="one">%d song to check</item>
+        <item quantity="other">%d songs to check</item>
+    </plurals>
+    <string name="import_status_ready">Ready to save</string>
+    <string name="import_status_saved">Saved as a playlist</string>
+    <string name="import_review">Check &amp; save</string>
+    <string name="import_open_playlist">Open playlist</string>
+    <string name="import_remove">Remove from this list</string>
+    <string name="import_remove_title">Remove this import?</string>
+    <string name="import_remove_message">The matches found so far are forgotten. A playlist you already saved stays.</string>
+    <string name="import_channel">Playlist imports</string>
+    <string name="import_notification_title">Finding songs for “%1$s”</string>
+    <string name="import_notification_done">Your Spotify playlists are ready</string>
+    <string name="import_notification_done_hint">Open LYRIX to check and save them</string>
+    <string name="import_review_summary">%1$d matched · %2$d to check · %3$d not found</string>
+    <string name="import_section_check">Check these</string>
+    <string name="import_section_check_hint">Not sure about these. Tap the right one, or skip it.</string>
+    <string name="import_section_missing">Not found</string>
+    <string name="import_section_missing_hint">Nothing close on YouTube. Pick one if it’s right, or skip it.</string>
+    <string name="import_section_matched">Ready to save</string>
+    <string name="import_section_waiting">Still looking</string>
+    <string name="import_skip">Skip this song</string>
+    <string name="import_skipped">Skipped · won’t be in the playlist</string>
+    <string name="import_official">Official audio</string>
+    <string name="import_use_guesses">Use best guesses for the rest</string>
+    <string name="import_save">Save playlist</string>
+    <plurals name="import_save_needs_check">
+        <item quantity="one">Check %d more song to save</item>
+        <item quantity="other">Check %d more songs to save</item>
+    </plurals>
+    <string name="import_save_wait">Wait until all songs are found</string>
+    <string name="import_saved_toast">Saved “%1$s” to your Library</string>
+    <string name="import_playlist_name">Playlist name</string>
+    <string name="import_still_matching">Still finding songs. You can check the ones that are done.</string>
+    <plurals name="import_retry_failed">
+        <item quantity="one">Look up %d song again</item>
+        <item quantity="other">Look up %d songs again</item>
+    </plurals>
+    <string name="import_change">Change</string>
+    <string name="import_spotify_line">On Spotify: %1$s · %2$s</string>
+    <string name="import_lookup_failed">Couldn’t look this one up</string>
+    <string name="import_not_found_job">Import not found</string>
+
+    <!-- Phase 8: backup and restore -->
+    <string name="settings_section_library">Your library</string>
+    <string name="backup_create">Back up</string>
+    <string name="backup_create_hint">Save your playlists, likes, play history, profile and settings to one file</string>
+    <string name="backup_restore">Restore from backup</string>
+    <string name="backup_restore_hint">Bring them back from a backup file, e.g. on a new phone</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_failed">Couldn’t save the backup. Check there’s free space on the phone and try again</string>
+    <string name="backup_not_valid">That file isn’t a LYRIX backup</string>
+    <string name="restore_title">Restore this backup?</string>
+    <string name="restore_message">Backup from %1$s: %2$s, %3$s, play history, profile and settings.\n\nYour music is added to what’s on this phone and nothing is deleted. Your settings, nickname, photo and interests are replaced by the backup’s. Downloads aren’t included.</string>
+    <plurals name="backup_likes">
+        <item quantity="one">%d liked song</item>
+        <item quantity="other">%d liked songs</item>
+    </plurals>
+    <plurals name="backup_playlists">
+        <item quantity="one">%d playlist</item>
+        <item quantity="other">%d playlists</item>
+    </plurals>
+    <string name="restore_action">Restore</string>
+    <string name="restore_done">Restored: %1$d new likes, %2$d new playlists, %3$d songs added to playlists</string>
+    <string name="backup_working">Working…</string>
+    <!-- Phase 9: polish -->
+    <string name="settings_section_display">Look and feel</string>
+    <string name="settings_hint_playback">Crossfade, volume, keep playing, sleep timer</string>
+    <string name="settings_hint_sound">Equalizer, bass and loudness</string>
+    <string name="settings_hint_display">Style, colour palette, black background, animations</string>
+    <!-- Phase 9I: colour palettes -->
+    <string name="palette_default_name">LYRIX</string>
+    <string name="look_preview_description">Preview of Home in the %1$s palette</string>
+    <string name="look_preview_song">Song title</string>
+    <string name="look_preview_artist">Artist</string>
+    <string name="look_palette_heading">Colour palette</string>
+    <string name="look_default">Default</string>
+    <string name="look_pure_black">Pure black background</string>
+    <string name="look_pure_black_hint">Deeper blacks that also save battery on OLED screens</string>
+    <string name="look_player_palette">Use palette colour in the player</string>
+    <string name="look_player_palette_hint">The player uses your palette instead of the album cover’s colours</string>
+    <string name="look_match_icon">Match app icon to palette</string>
+    <string name="look_match_icon_hint">Changes a few seconds after you leave the app. If the icon disappears from your home screen, add LYRIX again from the app drawer.</string>
+    <string name="look_match_icon_dialog_title">Match app icon to palette?</string>
+    <string name="look_match_icon_dialog_message">The home-screen icon changes colour a few seconds after you leave the app. On some phones the icon on your home screen may disappear. If that happens, find LYRIX in the app drawer and add it to your home screen again.</string>
+    <string name="look_match_icon_turn_on">Turn on</string>
+    <string name="look_reset">Reset to default</string>
+    <!-- Phase 12: app style (Classic or Glass) -->
+    <string name="look_style_heading">Style</string>
+    <string name="look_style_classic">Classic</string>
+    <string name="look_style_glass">Glass</string>
+    <string name="look_style_classic_caption">Solid bars and panels</string>
+    <string name="look_style_glass_caption">Clear glass bars and panels</string>
+    <string name="look_style_preview_description">%1$s style preview of Home</string>
+    <string name="look_glass_intensity">Glass strength</string>
+    <string name="look_glass_subtle">Subtle</string>
+    <string name="look_glass_medium">Medium</string>
+    <string name="look_glass_strong">Strong</string>
+    <string name="look_reduce_transparency">Reduce transparency</string>
+    <string name="look_reduce_transparency_hint">Glass panels become solid, with no blur</string>
+    <string name="look_glass_softer">Glass looks softer on this phone.</string>
+    <string name="look_glass_battery">Battery saver is on, so glass is shown without blur.</string>
+    <string name="look_glass_animations">Animations are turned off on this phone, so glass is shown without blur.</string>
+    <string name="look_glass_reduced">Reduce transparency is on, so glass is shown solid.</string>
+    <string name="look_palette_swatches">Colour palette</string>
+    <string name="setup_look_title">Choose your look</string>
+    <string name="setup_look_text">You can change this any time in Settings.</string>
+    <string name="setup_continue">Continue</string>
+    <string name="preview_greeting">Good evening</string>
+    <string name="preview_tile_one">Late Night Drive</string>
+    <string name="preview_tile_two">Ocean Lights</string>
+    <string name="preview_tile_three">Sunrise Tape</string>
+    <string name="preview_tile_four">Green Room</string>
+    <string name="preview_mix_heading">Made for you</string>
+    <string name="preview_song">Golden Hour</string>
+    <string name="preview_artist">Sample Artist</string>
+    <string name="settings_hint_streaming">Audio quality, data saver, Wi-Fi only</string>
+    <string name="settings_hint_downloads">Wi-Fi only, quality, storage limit</string>
+    <string name="settings_hint_library">Import from Spotify, back up and restore</string>
+    <string name="settings_hint_storage">Space used, clear cache</string>
+    <string name="settings_reduce_animations">Reduce animations</string>
+    <string name="settings_reduce_animations_hint">Calmer screens: no bass glow, pulsing or entrance effects</string>
+    <!-- Phase 9G: forms, menus, Add songs, Import -->
+    <string name="field_clear">Clear text</string>
+    <string name="minutes_zero">0 min</string>
+    <string name="playlist_name_title">Give your playlist a name</string>
+    <string name="playlist_default_name">My playlist #%1$d</string>
+    <string name="playlist_name_empty">Give it a name</string>
+    <string name="playlist_by_you">By you</string>
+    <string name="playlist_add_songs">Add songs</string>
+    <string name="playlist_share_text">%1$s – a playlist on LYRIX</string>
+    <string name="add_songs_search_hint">Search for songs</string>
+    <string name="add_songs_liked">Liked Songs</string>
+    <string name="add_songs_recent">Recently played</string>
+    <string name="add_songs_add">Add %1$s to the playlist</string>
+    <string name="add_songs_added">%1$s is in the playlist</string>
+    <string name="add_songs_suggestions_empty">Like or play a few songs and they’ll show up here. Or search above.</string>
+    <string name="add_songs_no_results">No songs found for “%1$s”</string>
+    <string name="add_songs_done">Done</string>
+    <string name="album_options">Album options</string>
+    <string name="artist_options">Artist options</string>
+    <string name="menu_queued_many">Added to queue</string>
+    <string name="import_hero_title">Bring your playlists over</string>
+    <string name="import_hero_subtitle">Export them from Spotify, and LYRIX finds every song on YouTube.</string>
+    <string name="import_step1_title">Export with Exportify</string>
+    <string name="import_step1_text">Open exportify.app and log in with Spotify.</string>
+    <string name="import_step2_title">Download the files</string>
+    <string name="import_step2_text">Tap “Export” next to each playlist. Each one saves as a .csv file.</string>
+    <string name="import_step3_title">Choose them here</string>
+    <string name="import_step3_text">Tap “Choose CSV files” and pick them.</string>
+    <string name="import_open_exportify">Open exportify.app</string>
+    <string name="import_no_browser">No web browser found on this phone</string>
+    <string name="import_recent">Recent imports</string>
+    <string name="import_matched_of">%1$d of %2$d found</string>
+
+    <!-- Profile and first-run setup (Phase 9J) -->
+    <string name="setup_step">Step %1$d of %2$d</string>
+    <string name="setup_next">Next</string>
+    <string name="setup_skip">Skip</string>
+    <string name="setup_skip_for_now">Skip for now</string>
+    <string name="setup_welcome_title">Welcome to LYRIX</string>
+    <string name="setup_welcome_text">Let’s set up your music. It takes about a minute.</string>
+    <string name="setup_get_started">Get started</string>
+    <string name="setup_name_title">What should we call you?</string>
+    <string name="setup_name_field">Nickname</string>
+    <string name="setup_photo_title">Add a profile photo</string>
+    <string name="setup_photo_text">It stays on this phone.</string>
+    <string name="setup_taste_title">What do you listen to?</string>
+    <string name="setup_taste_text">Choose at least one.</string>
+    <string name="setup_artists_title">Choose 3 or more artists you like</string>
+    <string name="setup_done_title">All set</string>
+    <string name="setup_done_title_name">All set, %1$s</string>
+    <string name="setup_done_building">Making your first mixes…</string>
+    <string name="setup_done_ready">Your mixes are waiting on Home.</string>
+    <string name="setup_done_offline">You’re offline. Once you’re connected, pull down on Home to make your mixes.</string>
+    <string name="setup_done_failed">YouTube didn’t answer, so your mixes aren’t ready yet. Pull down on Home to try again.</string>
+    <string name="setup_done_nothing">Play and like a few songs, and LYRIX will make mixes for you.</string>
+    <string name="setup_start">Start listening</string>
+    <string name="setup_replay">Replay setup</string>
+    <string name="setup_replay_hint">See the welcome steps again. Nothing is lost</string>
+    <string name="photo_choose">Choose a photo</string>
+    <string name="photo_change">Choose another photo</string>
+    <string name="photo_remove">Remove photo</string>
+    <string name="photo_none_chosen">No photo chosen</string>
+    <string name="photo_bad">That picture can’t be used. Try a different one</string>
+    <string name="photo_no_picker">No photo app was found on this phone</string>
+    <string name="crop_title">Move and zoom</string>
+    <string name="crop_hint">Drag to move, pinch to zoom</string>
+    <string name="crop_use">Use photo</string>
+    <string name="crop_picture">Your photo inside a circle</string>
+    <string name="crop_zoom_in">Zoom in</string>
+    <string name="crop_zoom_out">Zoom out</string>
+    <string name="crop_left">Move photo left</string>
+    <string name="crop_right">Move photo right</string>
+    <string name="crop_up">Move photo up</string>
+    <string name="crop_down">Move photo down</string>
+    <string name="interests_languages">Languages</string>
+    <string name="interests_genres">Genres</string>
+    <string name="interests_artists">Artists</string>
+    <string name="artists_search">Search artists</string>
+    <string name="artists_none_found">No artists found for “%1$s”</string>
+    <string name="artists_too_many">You can choose up to 50 artists</string>
+    <string name="artists_offline">Connect to the internet to choose artists, or skip this step.</string>
+    <plurals name="artists_chosen">
+        <item quantity="one">%d chosen</item>
+        <item quantity="other">%d chosen</item>
+    </plurals>
+    <string name="profile_title">Profile</string>
+    <string name="profile_no_name">Your profile</string>
+    <string name="profile_view">View profile</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_interests">Your interests</string>
+    <string name="profile_interests_empty">Choose languages, genres and artists, and LYRIX uses them for your mixes.</string>
+    <string name="profile_interests_choose">Choose interests</string>
+    <!-- "12 playlists and 340 liked songs" -->
+    <string name="profile_counts">%1$s and %2$s</string>
+    <plurals name="profile_playlists">
+        <item quantity="one">%d playlist</item>
+        <item quantity="other">%d playlists</item>
+    </plurals>
+    <plurals name="profile_likes">
+        <item quantity="one">%d liked song</item>
+        <item quantity="other">%d liked songs</item>
+    </plurals>
+    <string name="profile_artists_choose">Choose artists</string>
+    <string name="profile_discard_title">Discard changes?</string>
+    <string name="profile_discard_text">What you changed on this page won’t be saved.</string>
+    <string name="profile_discard">Discard</string>
+    <string name="profile_keep_editing">Keep editing</string>
+    <!-- Phase 11A: volume normalising -->
+    <string name="settings_normalize">Normalise volume</string>
+    <string name="settings_normalize_hint">Plays every song at about the same loudness</string>
+    <string name="loudness_quiet">Quiet</string>
+    <string name="loudness_normal">Normal</string>
+    <string name="loudness_loud">Loud</string>
+    <string name="loudness_quiet_hint">Softer overall. Keeps more of the soft and loud moments in the music.</string>
+    <string name="loudness_normal_hint">The level most music apps use. Recommended.</string>
+    <string name="loudness_loud_hint">For noisy places. The loudest moments are squeezed a little.</string>
+    <string name="settings_normalize_applying">Applying %1$s dB to this song</string>
+    <!-- Phase 10: updates -->
+    <string name="update_channel">App updates</string>
+    <string name="update_notification_title">Update available</string>
+    <string name="update_notification_text">LYRIX %1$s is ready to download.</string>
+    <string name="update_sheet_title">LYRIX %1$s is here</string>
+    <string name="update_sheet_size">%1$s download</string>
+    <string name="update_sheet_size_date">%1$s download · %2$s</string>
+    <string name="update_whats_new">What\'s new</string>
+    <string name="update_now">Update now</string>
+    <string name="update_later">Later</string>
+    <string name="update_skip">Skip this version</string>
+    <string name="update_install">Install</string>
+    <string name="update_cancel_download">Stop download</string>
+    <string name="update_retry">Try again</string>
+    <string name="update_use_mobile_data">Use mobile data this time</string>
+    <string name="update_downloading">Downloading… %1$s of %2$s</string>
+    <string name="update_verifying">Checking the file is genuine…</string>
+    <string name="update_installing">Waiting for Android\'s install screen…</string>
+    <string name="update_android_asks">Android will ask you to confirm. Tap Update there. Your songs, playlists, downloads and settings stay as they are.</string>
+    <string name="update_safety_note">Before installing, LYRIX checks the file is complete and signed with the same key as this app.</string>
+    <string name="update_permission_title">Allow LYRIX to install updates</string>
+    <string name="update_permission_body">Android only lets apps install updates when you allow it once. On the next screen, allow LYRIX to install apps (the switch or option may be called \"Allow from this source\" or \"Always allow\"), then come back here.</string>
+    <string name="update_permission_open">Open settings</string>
+    <string name="update_problem_no_internet">No internet connection. Connect and try again.</string>
+    <string name="update_problem_wifi_only">You\'re on mobile data, and updates download on Wi-Fi only. Connect to Wi-Fi, or use mobile data this time.</string>
+    <string name="update_problem_low_storage">Not enough free space for the update. Free up some space on your phone and try again.</string>
+    <string name="update_problem_hash">The downloaded file was damaged or changed on the way, so it was deleted. Try again.</string>
+    <string name="update_problem_signature">This file isn\'t signed with LYRIX\'s own key, so it was refused and deleted. Your app is unchanged.</string>
+    <string name="update_problem_cancelled">The update wasn\'t installed. You can install it whenever you like.</string>
+    <string name="update_problem_permission">LYRIX still isn\'t allowed to install updates. Allow it on the \"Install unknown apps\" screen to continue.</string>
+    <string name="update_problem_server">The update server didn\'t answer properly. Try again later.</string>
+    <string name="update_problem_install">Android couldn\'t install the update. Try again.</string>
+    <string name="update_up_to_date">You\'re up to date</string>
+    <string name="update_last_checked">Last checked %1$s</string>
+    <string name="update_just_now">just now</string>
+    <string name="update_never_checked">Not checked yet</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_check_now">Check for updates</string>
+    <string name="update_available_short">Version %1$s is available</string>
+    <string name="update_view">View update</string>
+    <string name="update_auto_checks">Automatic update checks</string>
+    <string name="update_auto_checks_hint">When LYRIX opens (at most twice a day) and once a day in the background.</string>
+    <string name="update_wifi_only">Download updates on Wi-Fi only</string>
+    <string name="update_wifi_only_hint">You can still choose mobile data for one update.</string>
+    <string name="update_must_banner">This version of LYRIX is too old to keep working well. Please update.</string>
+    <string name="update_must_banner_action">Update</string>
+    <string name="update_trouble_banner">Playback problem: check for an update</string>
+    <string name="update_trouble_hint">Songs keep failing to play. A newer LYRIX usually fixes this.</string>
+    <string name="update_trouble_action">Check</string>
+    <string name="whats_new_title">What\'s new in %1$s</string>
+    <string name="whats_new_done">Got it</string>
+    <string name="settings_section_updates">Updates</string>
+    <string name="settings_hint_updates">Automatic checks, Wi-Fi only</string>
+
+    <!-- Phase 10: About -->
+    <string name="about_tagline_short">Your music, slowed, synced and saved.</string>
+    <string name="about_version_build">Version %1$s (%2$s)</string>
+    <string name="about_developer">Developer</string>
+    <string name="about_copyright">© %1$s %2$s</string>
+    <string name="about_link_website">Website</string>
+    <string name="about_link_github">GitHub</string>
+    <string name="about_link_instagram">Instagram</string>
+    <string name="about_link_email">Email</string>
+    <string name="about_updates">Updates</string>
+    <string name="about_whats_new">What\'s new</string>
+    <string name="about_earlier_versions">Earlier versions</string>
+    <string name="about_no_notes">No notes for this version.</string>
+    <string name="about_highlights">Highlights</string>
+    <string name="about_hl_slowed">Slowed + reverb</string>
+    <string name="about_hl_slowed_hint">One tap, any song</string>
+    <string name="about_hl_lyrics">Synced lyrics</string>
+    <string name="about_hl_lyrics_hint">Follow every line</string>
+    <string name="about_hl_sinhala">Sinhala songs</string>
+    <string name="about_hl_sinhala_hint">Search and read in Sinhala</string>
+    <string name="about_hl_offline">Offline downloads</string>
+    <string name="about_hl_offline_hint">Listen without internet</string>
+    <string name="about_hl_volume">Equal volume</string>
+    <string name="about_hl_volume_hint">No sudden loud songs</string>
+    <string name="about_hl_themes">Themes and colours</string>
+    <string name="about_hl_themes_hint">Ten palettes, Classic or Glass</string>
+    <string name="about_privacy">Your data and privacy</string>
+    <string name="about_privacy_body">Everything stays on this phone: your likes, playlists, history and settings. There is no account, no ads and no analytics.</string>
+    <string name="about_privacy_contacts">LYRIX only connects to:</string>
+    <string name="about_privacy_youtube">YouTube, for music and covers (through NewPipe Extractor)</string>
+    <string name="about_privacy_lrclib">LRCLIB, for lyrics</string>
+    <string name="about_privacy_wikipedia">Wikipedia, for \"About the artist\" in the player</string>
+    <string name="about_privacy_updates">GitHub, only to check for and download LYRIX updates</string>
+    <string name="about_credits">Credits</string>
+    <string name="about_licenses">Open source licences</string>
+    <string name="about_licenses_hint">Every library inside LYRIX and its licence</string>
+    <string name="about_open_source">Licence and source code</string>
+    <string name="about_open_source_body">LYRIX is free software: you may use, study, share and change it under the GNU General Public License, version 3 or later.</string>
+    <string name="about_licence_label">Licence</string>
+    <string name="about_licence_value">GPL-3.0</string>
+    <string name="about_source_label">Source code</string>
+    <string name="about_newpipe">NewPipe Extractor</string>
+    <string name="about_newpipe_detail">By Team NewPipe, GPL-3.0. LYRIX uses it to search YouTube and play songs.</string>
+    <string name="about_legal">Legal</string>
+    <string name="about_legal_body">LYRIX is an independent, open source app. It is not made by, endorsed by or connected to YouTube, Google or Spotify. All trademarks belong to their owners.</string>
+    <string name="about_made_by">Made by %1$s</string>
+    <string name="about_copy_info">Copy app info</string>
+    <string name="about_copied">App info copied</string>
+    <string name="about_dev_unlocked">Developer options are on</string>
+    <string name="about_dev_taps_left">%1$d more taps for developer options</string>
+    <string name="about_dev_title">Developer options</string>
+    <string name="about_dev_url">Update address (update.json)</string>
+    <string name="about_dev_url_hint">Leave empty to use the built-in address.</string>
+    <string name="about_dev_url_bad">Use a full https:// address.</string>
+    <string name="about_dev_save">Save</string>
+    <string name="about_dev_reset">Use built-in address</string>
+    <string name="about_dev_hide">Hide developer options</string>
+    <string name="about_dev_saved">Update address saved</string>
+    <string name="licenses_title">Open source licences</string>
+    <string name="licenses_search">Search libraries</string>
+    <string name="licenses_empty">No library matches \"%1$s\"</string>
+    <string name="licenses_empty_hint">Try a shorter name, or a licence such as MIT.</string>
+    <string name="licenses_error">The licence list couldn\'t be read.</string>
+    <string name="licenses_count">%1$d libraries</string>
+    <string name="license_unknown">Licence not stated</string>
+    <string name="license_open_site">Open website</string>
+</resources>

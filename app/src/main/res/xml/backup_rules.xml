@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: back up likes, playlists and settings, but never the
+     downloaded songs (they are big and can be downloaded again), and never the profile
+     (nickname, photo, interests): it must not leave the phone by itself. -->
+<full-backup-content>
+    <exclude domain="file" path="downloads/" />
+    <exclude domain="file" path="profile/" />
+    <exclude domain="file" path="datastore/profile.preferences_pb" />
+</full-backup-content>

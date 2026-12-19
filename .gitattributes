@@ -1,0 +1,7 @@
+# Keep line endings predictable. The gradlew shell script must stay LF or it will not run.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.ttf binary
+*.otf binary

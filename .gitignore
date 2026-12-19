@@ -1,0 +1,42 @@
+# Gradle / build output
+.gradle/
+build/
+**/build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Machine-specific settings (SDK path etc.)
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.navigation/
+
+# Signing keys (never commit)
+*.jks
+*.keystore
+keystore.properties
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs and built apps
+*.log
+*.apk
+*.aab
+
+# Figma reference pictures (third-party artwork, never commit)
+/aura-figma-ref/
+
+# Emulator screenshots (contain album artwork: never commit)
+/screenshots/
+
+# Personal data: app backups, Spotify exports, profile photos (never commit)
+lyrix-backup-*.json
+aura-backup-*.json
+*.csv
+/profile/

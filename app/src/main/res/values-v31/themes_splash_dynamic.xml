@@ -1,0 +1,10 @@
+<resources>
+    <!-- Material You: the splash background takes the wallpaper colours too. -->
+    <color name="splash_dynamic_background">@android:color/system_neutral1_900</color>
+    <style name="Theme.Aura.Starting.MaterialYou">
+        <item name="windowSplashScreenBackground">@color/splash_dynamic_background</item>
+    </style>
+    <style name="Theme.Aura.Starting.MaterialYou.Black">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+    </style>
+</resources>

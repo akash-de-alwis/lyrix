@@ -1,0 +1,4 @@
+<resources>
+    <!-- The test copy of the app, so it can't be mixed up with the real one. -->
+    <string name="app_name">LYRIX Dev</string>
+</resources>

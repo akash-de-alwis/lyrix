@@ -1,0 +1,19 @@
+Third-party material bundled in LYRIX
+====================================
+
+Phosphor Icons (https://phosphoricons.com)
+  Used for: every interface icon in the app (Regular, Fill and Bold weights),
+  converted from the official @phosphor-icons/core 2.1.1 SVGs by
+  tools/phosphor/generate.mjs into app/src/main/java/com/aura/music/ui/theme/PhosphorPaths.kt.
+  Licence: MIT. Copyright (c) 2023 Phosphor Icons.
+  Full text: third_party/icons/MIT-PhosphorIcons.txt
+
+Plus Jakarta Sans (fonts)
+  Licence: SIL Open Font License 1.1. Full text: third_party/fonts/OFL-PlusJakartaSans.txt
+
+Noto Sans Sinhala (fonts)
+  Licence: SIL Open Font License 1.1. Full text: third_party/fonts/OFL-NotoSansSinhala.txt
+
+LYRIX's own icons (play/pause/next/previous shapes, the slowed + reverb record,
+the LYRIX mark used for the app and notification icons) are
+drawn for this app and are not third-party material.
