@@ -126,6 +126,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aura.music.R
+import com.aura.music.ui.components.AuraSlider
 import com.aura.music.domain.model.EffectPreset
 import com.aura.music.domain.model.EffectPresets
 import com.aura.music.domain.model.EffectScope
@@ -178,7 +179,7 @@ private fun presetFeel(preset: EffectPreset): String = stringResource(
 )
 
 /** Each preset's own icon: outline normally, filled when it's the chosen one. */
-private fun presetIcon(preset: EffectPreset, selected: Boolean): ImageVector = when (preset) {
+internal fun presetIcon(preset: EffectPreset, selected: Boolean): ImageVector = when (preset) {
     EffectPreset.SlowedReverb -> if (selected) AuraIcons.SlowedReverbOn else AuraIcons.SlowedReverb
     EffectPreset.Nightcore -> if (selected) AuraIcons.BoltFilled else AuraIcons.Bolt
     EffectPreset.DeepBass -> if (selected) AuraIcons.SpeakerFilled else AuraIcons.Speaker
@@ -632,7 +633,7 @@ private fun com.aura.music.domain.model.EffectSound.matchesSliders(other: com.au
 
 /** "0.85× lush" under a card's name; Custom shows its own speed. */
 @Composable
-private fun presetCaption(preset: EffectPreset, settings: EffectSettings): String {
+internal fun presetCaption(preset: EffectPreset, settings: EffectSettings): String {
     val speed = if (preset == EffectPreset.Custom) settings.speed else EffectPresets.sound(preset).speed
     return "${"%.2f".format(speed)}× ${presetFeel(preset)}"
 }
@@ -960,6 +961,18 @@ private fun PresetCard(
     accent: () -> Color,
     enabled: Boolean,
     onClick: () -> Unit,
+) = PresetCard(presetIcon(preset, selected), presetLabel(preset), caption, selected, accent, enabled, onClick)
+
+/** The same card for any sound choice (the reel Studio adds "Normal" with its own icon). */
+@Composable
+internal fun PresetCard(
+    icon: ImageVector,
+    name: String,
+    caption: String,
+    selected: Boolean,
+    accent: () -> Color,
+    enabled: Boolean,
+    onClick: () -> Unit,
 ) {
     val reduce = LocalReduceMotion.current
     val chosen by animateFloatAsState(if (selected) 1f else 0f, tween(240), label = "cardChosen")
@@ -969,7 +982,6 @@ private fun PresetCard(
     } else {
         null
     }
-    val name = presetLabel(preset)
     // A light palette accent (amber, rose…) is deepened under this card's white words. Cover colours are left alone.
     val onAccent = LocalOnPlayerAccent.current
     Column(
@@ -998,7 +1010,7 @@ private fun PresetCard(
             .padding(12.dp),
     ) {
         Icon(
-            presetIcon(preset, selected),
+            icon,
             contentDescription = null,
             tint = if (selected) Color.White else Color.White.copy(alpha = 0.8f),
             modifier = Modifier.size(AuraIconSize.Large),
@@ -1044,40 +1056,16 @@ private fun FineSlider(
     snap: (Float) -> Float = SoundPadMath::roundToHundredth,
 ) {
     val haptics = rememberHaptics()
-    val reduce = LocalReduceMotion.current
-    var dragValue by remember { mutableStateOf<Float?>(null) }
-    var dragging by remember { mutableStateOf(false) }
-    val shown = remember { Animatable(value) }
-    LaunchedEffect(value) {
-        if (dragValue != null) shown.snapTo(value)
-        else shown.animateTo(value, AuraMotion.gentleSpring(reduce, stiffness = 240f, damping = 0.9f))
-    }
-    val current = (dragValue ?: shown.value).coerceIn(range)
     val latestValue by rememberUpdatedState(value)
     val latestOnChange by rememberUpdatedState(onChange)
-    val thumbRadius = animateDpAsState(
-        if (dragging) 9.dp else 6.dp,
-        if (reduce) tween(80) else spring(dampingRatio = 0.6f, stiffness = 700f),
-        label = "thumbRadius",
-    )
-    val span = range.endInclusive - range.start
     val differs = abs(value - default) > 0.0049f
-
-    fun moveTo(raw: Float) {
-        val v = snap(raw).coerceIn(range)
-        val old = dragValue ?: latestValue
-        if (v == old) return
-        if (marks.any { m -> (old < m && v >= m) || (old > m && v <= m) }) haptics.tick()
-        dragValue = v
-        latestOnChange(v)
-    }
 
     Column(Modifier.padding(start = 20.dp, end = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(label, style = MaterialTheme.typography.bodyMedium, color = Color.White, modifier = Modifier.weight(1f))
             ValueField(
                 label = label,
-                text = format(current),
+                text = format(value),
                 editText = editText(value),
                 enabled = enabled,
                 accent = accent,
@@ -1120,78 +1108,17 @@ private fun FineSlider(
                 )
             }
         }
-        val shownState = rememberUpdatedState(current)
-        Box(
-            Modifier
-                .padding(end = 12.dp)
-                .fillMaxWidth()
-                .height(36.dp)
-                .semantics {
-                    contentDescription = label
-                    stateDescription = format(current)
-                    progressBarRangeInfo = ProgressBarRangeInfo(current, range)
-                    if (enabled) {
-                        setProgress { target ->
-                            moveTo(target)
-                            dragValue = null
-                            true
-                        }
-                    } else {
-                        disabled()
-                    }
-                }
-                .pointerInput(enabled, range) {
-                    if (!enabled) return@pointerInput
-                    val inset = 10.dp.toPx()
-                    fun valueAt(x: Float): Float {
-                        val f = ((x - inset) / (size.width - 2 * inset)).coerceIn(0f, 1f)
-                        return range.start + f * span
-                    }
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        // Sideways = drag the thumb; up/down is left to the panel (scroll / close).
-                        val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
-                        if (start != null) {
-                            dragging = true
-                            moveTo(valueAt(start.position.x))
-                            horizontalDrag(start.id) { change ->
-                                change.consume()
-                                moveTo(valueAt(change.position.x))
-                            }
-                            dragging = false
-                        } else {
-                            val up = currentEvent.changes.firstOrNull { it.id == down.id }
-                            if (up != null && !up.pressed && !up.isConsumed) moveTo(valueAt(up.position.x))
-                        }
-                        dragValue = null
-                    }
-                }
-                .drawBehind {
-                    val inset = 10.dp.toPx()
-                    val stroke = 3.dp.toPx()
-                    val y = size.height / 2f
-                    val left = inset
-                    val right = size.width - inset
-                    fun xOf(v: Float) = left + (right - left) * (if (span > 0f) ((v - range.start) / span).coerceIn(0f, 1f) else 0f)
-                    val x = xOf(shownState.value)
-                    val a = accent()
-                    drawLine(Color.White.copy(alpha = 0.18f), Offset(left, y), Offset(right, y), stroke, StrokeCap.Round)
-                    drawLine(lerp(a, Color.White, 0.2f), Offset(left, y), Offset(x, y), stroke, StrokeCap.Round)
-                    // Small marks above the line at the detents / the preset's value.
-                    marks.forEach { m ->
-                        val mx = xOf(m)
-                        drawLine(
-                            Color.White.copy(alpha = 0.35f),
-                            Offset(mx, y - 7.dp.toPx()),
-                            Offset(mx, y - 4.dp.toPx()),
-                            1.dp.toPx(),
-                            StrokeCap.Round,
-                        )
-                    }
-                    val r = thumbRadius.value.toPx()
-                    drawCircle(Color.Black.copy(alpha = 0.25f), radius = r + 1.dp.toPx(), center = Offset(x, y + 0.5.dp.toPx()))
-                    drawCircle(Color.White, radius = r, center = Offset(x, y))
-                },
+        AuraSlider(
+            value = value,
+            onValueChange = onChange,
+            range = range,
+            label = label,
+            valueText = format,
+            enabled = enabled,
+            marks = marks,
+            snap = snap,
+            accent = accent,
+            modifier = Modifier.padding(end = 12.dp),
         )
     }
 }
@@ -1346,15 +1273,13 @@ internal fun EffectSlider(
             Text(label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
             Text(valueText, style = MaterialTheme.typography.labelLarge, color = AuraTheme.colors.textSecondary)
         }
-        Slider(
+        // The thin design-system slider (Material's tall thumb doesn't match the rest of LYRIX).
+        AuraSlider(
             value = value.coerceIn(range),
             onValueChange = onChange,
-            valueRange = range,
-            colors = SliderDefaults.colors(
-                thumbColor = Color.White,
-                activeTrackColor = AuraTheme.colors.accentLine,
-                inactiveTrackColor = Color.White.copy(alpha = 0.14f),
-            ),
+            range = range,
+            label = label,
+            valueText = { valueText },
         )
     }
 }

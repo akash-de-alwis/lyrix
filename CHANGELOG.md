@@ -8,6 +8,10 @@ Write one short, plain line per change, starting with "- ".
 - New: Create reel. Pick one photo or video, add a song, choose a sound (Normal, Slowed + reverb, Nightcore, Deep bass, 8D or your own) and save a high-quality video to your gallery.
 - Reels keep your picture exactly as it is: only trimmed, cropped or fitted to the shape, and scaled. No filters or effects.
 - Start a reel from Create, or from any song's menu with "Make a reel with this song".
+- Everything happens on one editing screen, Reel Studio: a big preview that plays with the real sound, a timeline for the picture and the song, and Music, Sound, Shape and Quality panels under it.
+- Drag the end of the picture track to set how long the reel is. The song track shows which part of the song is used.
+- While it saves you see your reel's picture with the progress, the step in words and the time left; then Share, Create another or Open in gallery.
+- The equaliser's bass and loudness sliders are now slim, like the other sliders.
 
 ## 1.0.1 - 2026-12-19
 - Practice update: checks that LYRIX can update itself. Nothing else changed.

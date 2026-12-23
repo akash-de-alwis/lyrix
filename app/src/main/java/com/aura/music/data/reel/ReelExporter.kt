@@ -161,12 +161,17 @@ class ReelExporter(
 
     val isRunning: Boolean get() = _state.value is ReelExportState.Running
 
+    /** What the current (or last) export is making: only read by the screens (the picture and song they show). */
+    @Volatile var activePlan: ReelPlan? = null
+        private set
+
     /** Bytes free where the work happens. */
     fun usableBytes(): Long = context.cacheDir.usableSpace
 
     fun start(wanted: ReelPlan, song: ReelSong, targetLufs: Float, encoder: EncoderChoice = EncoderChoice.Preferred, attempt: Int = 0) {
         if (isRunning) return
         val started = SystemClock.elapsedRealtime()
+        activePlan = wanted
         _state.value = ReelExportState.Running(ReelExportState.Stage.Sound, 0f, started)
         ContextCompat.startForegroundService(context, ReelExportService.startIntent(context))
         job = scope.launch {

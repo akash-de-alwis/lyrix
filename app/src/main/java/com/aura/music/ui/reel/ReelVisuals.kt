@@ -1,6 +1,18 @@
 package com.aura.music.ui.reel
 
 import android.net.Uri
+import kotlin.math.abs
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.BoxScope
 import android.view.TextureView
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -22,7 +34,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -83,88 +94,119 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * The picture as the reel will show it: a box with the reel's shape ([aspectW]:[aspectH]) and
- * the photo or video inside it, either filling it (cropped; dragged sideways or up/down with
- * [onOffset]) or fitted with plain black around it. Uses the same sums as the export
- * ([ReelGeometry]), so what you see is what you get. A Play button floats over it.
+ * The picture as the reel will show it: a box with the reel's shape ([aspectW]:[aspectH]), as
+ * big as fits in the space given, with the photo or video inside it, either filling it (cropped;
+ * held and dragged with [onOffset]) or fitted with plain black around it. Uses the same sums as
+ * the export ([ReelGeometry]), so what you see is what you get. [onTap] = play / pause.
  */
 @Composable
-internal fun ReelPictureBox(
-    vm: ReelViewModel,
-    media: ReelMedia,
+internal fun ReelFrame(
+    mediaWidth: Int,
+    mediaHeight: Int,
     aspectW: Int,
     aspectH: Int,
     fill: Boolean,
-    maxHeight: Dp,
     modifier: Modifier = Modifier,
     offset: CropOffset = CropOffset(),
+    corner: Dp = 16.dp,
     onOffset: ((CropOffset) -> Unit)? = null,
+    onTap: (() -> Unit)? = null,
+    overlay: @Composable BoxScope.() -> Unit = {},
+    picture: @Composable () -> Unit,
 ) {
-    val playing by vm.preview.playing.collectAsStateWithLifecycle()
-    val song by vm.song.collectAsStateWithLifecycle()
-    // A still photo with no song yet has nothing to play, so no play button then.
-    val canPlay = media.isVideo || song is SongState.Ready
-    val ratio = aspectW.toFloat() / aspectH
-    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        BoxWithConstraints(
+    val ratio = aspectW.toFloat() / aspectH.coerceAtLeast(1)
+    val haptics = rememberHaptics()
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+        // As big as fits, keeping the reel's exact shape.
+        val fitW = min(maxWidth.value, maxHeight.value * ratio)
+        Box(
             Modifier
-                .heightIn(max = maxHeight)
-                .widthIn(max = maxHeight * ratio)
-                .aspectRatio(ratio)
-                .clip(RoundedCornerShape(12.dp))
+                .size(fitW.dp, (fitW / ratio).dp)
+                .clip(RoundedCornerShape(corner))
                 .background(Color.Black),
         ) {
-            val boxW = constraints.maxWidth.toFloat()
-            val boxH = constraints.maxHeight.toFloat()
-            val mw = media.width.toFloat()
-            val mh = media.height.toFloat()
-            val scale = if (fill) max(boxW / mw, boxH / mh) else min(boxW / mw, boxH / mh)
-            val dw = mw * scale
-            val dh = mh * scale
-            val freeX = dw - boxW
-            val freeY = dh - boxH
-            val left = if (fill) -freeX * (1f + offset.x) / 2f else (boxW - dw) / 2f
-            val top = if (fill) -freeY * (1f + offset.y) / 2f else (boxH - dh) / 2f
-            val density = LocalDensity.current
-            val currentOffset by rememberUpdatedState(offset)
-            val drag = onOffset?.takeIf { fill && (freeX > 1f || freeY > 1f) }
-            // Placed exactly: the picture at its full scaled size, its top-left at (left, top).
-            // (An oversize child would otherwise be centred by Compose on top of this offset.)
-            Box(
-                Modifier.layout { measurable, constraints ->
-                    val placeable = measurable.measure(Constraints.fixed(dw.roundToInt().coerceAtLeast(1), dh.roundToInt().coerceAtLeast(1)))
-                    layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(left.roundToInt(), top.roundToInt()) }
-                },
-            ) {
-                if (media.isVideo) {
-                    ReelVideoSurface(vm.preview)
-                } else {
-                    AsyncImage(
-                        model = Uri.parse(media.uri),
-                        contentDescription = null,
-                        contentScale = ContentScale.FillBounds,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-            }
-            if (drag != null) {
-                // Dragging moves the picture under the frame (the crop stays still; no animation).
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                val boxW = constraints.maxWidth.toFloat()
+                val boxH = constraints.maxHeight.toFloat()
+                val mw = mediaWidth.toFloat().coerceAtLeast(1f)
+                val mh = mediaHeight.toFloat().coerceAtLeast(1f)
+                val scale = if (fill) max(boxW / mw, boxH / mh) else min(boxW / mw, boxH / mh)
+                val dw = mw * scale
+                val dh = mh * scale
+                val freeX = dw - boxW
+                val freeY = dh - boxH
+                val left = if (fill) -freeX * (1f + offset.x) / 2f else (boxW - dw) / 2f
+                val top = if (fill) -freeY * (1f + offset.y) / 2f else (boxH - dh) / 2f
+                val currentOffset by rememberUpdatedState(offset)
+                val drag = onOffset?.takeIf { fill && (freeX > 1f || freeY > 1f) }
+                val tap by rememberUpdatedState(onTap)
+                // Placed exactly: the picture at its full scaled size, its top-left at (left, top).
+                // (An oversize child would otherwise be centred by Compose on top of this offset.)
+                Box(
+                    Modifier.layout { measurable, constraints ->
+                        val placeable = measurable.measure(Constraints.fixed(dw.roundToInt().coerceAtLeast(1), dh.roundToInt().coerceAtLeast(1)))
+                        layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(left.roundToInt(), top.roundToInt()) }
+                    },
+                ) { picture() }
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .pointerInput(freeX, freeY) {
-                            detectDragGestures { change, amount ->
-                                change.consume()
-                                val o = currentOffset
-                                val nx = if (freeX > 1f) o.x - 2f * amount.x / freeX else o.x
-                                val ny = if (freeY > 1f) o.y - 2f * amount.y / freeY else o.y
-                                drag(CropOffset(nx.coerceIn(-1f, 1f), ny.coerceIn(-1f, 1f)))
-                            }
-                        },
+                        .pointerInput(Unit) { detectTapGestures { tap?.invoke() } }
+                        .then(
+                            if (drag != null) {
+                                // Hold, then drag: moves the picture under the frame (the crop stays still; no animation).
+                                Modifier.pointerInput(freeX, freeY) {
+                                    detectDragGesturesAfterLongPress(onDragStart = { haptics.longPress() }) { change, amount ->
+                                        change.consume()
+                                        val o = currentOffset
+                                        val nx = if (freeX > 1f) o.x - 2f * amount.x / freeX else o.x
+                                        val ny = if (freeY > 1f) o.y - 2f * amount.y / freeY else o.y
+                                        drag(CropOffset(nx.coerceIn(-1f, 1f), ny.coerceIn(-1f, 1f)))
+                                    }
+                                }
+                            } else {
+                                Modifier
+                            },
+                        ),
                 )
             }
-            if (canPlay) PlayBubble(playing = playing, onClick = vm.preview::toggle, modifier = Modifier.align(Alignment.Center))
+            overlay()
         }
+    }
+}
+
+/** The chosen photo or the preview's video, for [ReelFrame]. */
+@Composable
+internal fun ReelLivePicture(vm: ReelViewModel, media: ReelMedia) {
+    if (media.isVideo) {
+        ReelVideoSurface(vm.preview)
+    } else {
+        AsyncImage(
+            model = Uri.parse(media.uri),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+/** A small dark pill over a picture (time, hints): dark in Classic, frosted in Glass. */
+@Composable
+internal fun OverlayPill(text: String, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .then(
+                if (LocalGlass.current.isGlass) Modifier.glassSurface(PillShape, GlassTier.Floating, shadow = 0.dp)
+                else Modifier.clip(PillShape).background(Color.Black.copy(alpha = 0.6f)),
+            )
+            .padding(horizontal = 10.dp, vertical = 5.dp),
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
+            Spacer(Modifier.width(6.dp))
+        }
+        Text(text, style = MaterialTheme.typography.labelMedium, color = Color.White, maxLines = 1)
     }
 }
 
@@ -219,9 +261,12 @@ internal fun TrimBar(
     onChange: (Long, Long) -> Unit,
     progress: StateFlow<Float>,
     modifier: Modifier = Modifier,
+    /** The longest part allowed (3 minutes, or less when the song is shorter). */
+    maxSpanUs: Long = ReelTiming.MAX_LENGTH_US,
 ) {
     val accent = AuraTheme.colors.accentLine
     val haptics = rememberHaptics()
+    val maxLen by rememberUpdatedState(maxSpanUs.coerceAtLeast(300_000L))
     val start by rememberUpdatedState(startUs)
     val end by rememberUpdatedState(endUs)
     val playhead by progress.collectAsStateWithLifecycle()
@@ -269,7 +314,6 @@ internal fun TrimBar(
                         change.consume()
                         val d = usOf(dx)
                         val minLen = 300_000L
-                        val maxLen = ReelTiming.MAX_LENGTH_US
                         when (dragging) {
                             's' -> {
                                 val s = (start + d).coerceIn(maxOf(0L, end - maxLen), end - minLen)
@@ -382,44 +426,101 @@ internal fun ClipWaveform(
 }
 
 /**
- * Like AuraSegmentedControl, for choices that don't all fit across a phone: the pill
- * scrolls sideways, each part as wide as its words.
+ * A photo's track on the timeline: one rounded block as long as the reel, on a scale up to
+ * [limitUs]. Drag its end handle (or anywhere near the end) to make the reel longer or shorter.
  */
 @Composable
-internal fun <T> ScrollingSegmented(
-    options: List<T>,
-    selected: T,
-    label: @Composable (T) -> String,
-    onSelect: (T) -> Unit,
+internal fun PhotoBlock(
+    lengthUs: Long,
+    limitUs: Long,
+    label: String,
+    onLength: (Long) -> Unit,
+    progress: StateFlow<Float>,
     modifier: Modifier = Modifier,
 ) {
-    val colors = AuraTheme.colors
+    val accent = AuraTheme.colors.accentLine
+    val fill = AuraTheme.colors.surfaceHigh
     val haptics = rememberHaptics()
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-        modifier = modifier
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp)
-            .auraSurface(PillShape, colors.surfaceHigh)
-            .padding(4.dp),
+    val length by rememberUpdatedState(lengthUs)
+    val limit by rememberUpdatedState(limitUs.coerceAtLeast(ReelTiming.MIN_LENGTH_US))
+    val playhead by progress.collectAsStateWithLifecycle()
+    val lengthDescription = stringResource(R.string.reel_studio_length_description, formatReelTimeTenths(lengthUs), formatReelTimeTenths(limitUs))
+    BoxWithConstraints(
+        modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .semantics {
+                stateDescription = lengthDescription
+                progressBarRangeInfo = ProgressBarRangeInfo(lengthUs.toFloat(), ReelTiming.MIN_LENGTH_US.toFloat()..limitUs.toFloat().coerceAtLeast(ReelTiming.MIN_LENGTH_US + 1f))
+                setProgress { target ->
+                    onLength(target.toLong().coerceIn(ReelTiming.MIN_LENGTH_US, limit))
+                    true
+                }
+            },
     ) {
-        options.forEach { option ->
-            val chosen = option == selected
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .heightIn(min = 40.dp)
-                    .clip(PillShape)
-                    .background(if (chosen) colors.accent else Color.Transparent)
-                    .bouncyClickable(pressedScale = 0.95f, role = androidx.compose.ui.semantics.Role.RadioButton) {
-                        haptics.tap()
-                        onSelect(option)
+        val widthPx = constraints.maxWidth.toFloat()
+        val handlePx = with(LocalDensity.current) { 16.dp.toPx() }
+        val usable = widthPx - handlePx
+        val endX = handlePx / 2 + usable * (lengthUs.toFloat() / limit).coerceIn(0f, 1f)
+        Canvas(
+            Modifier
+                .fillMaxSize()
+                .pointerInput(Unit) {
+                    var grabbed = false
+                    detectHorizontalDragGestures(
+                        onDragStart = { at ->
+                            val ex = handlePx / 2 + usable * (length.toFloat() / limit).coerceIn(0f, 1f)
+                            grabbed = abs(at.x - ex) < handlePx * 2.5f
+                            if (grabbed) haptics.tap()
+                        },
+                        onDragEnd = { grabbed = false },
+                        onDragCancel = { grabbed = false },
+                    ) { change, dx ->
+                        if (!grabbed) return@detectHorizontalDragGestures
+                        change.consume()
+                        val d = (dx / usable * limit).toLong()
+                        onLength((length + d).coerceIn(ReelTiming.MIN_LENGTH_US, limit))
                     }
-                    .semantics { this.selected = chosen }
-                    .padding(horizontal = 16.dp),
-            ) {
-                Text(label(option), style = MaterialTheme.typography.labelLarge, color = if (chosen) colors.onAccent else Color.White, maxLines = 1)
+                },
+        ) {
+            val r = CornerRadius(8.dp.toPx())
+            // The rest of the scale, faint: how much longer it could be.
+            drawRoundRect(Color.White.copy(alpha = 0.06f), cornerRadius = r)
+            drawRoundRect(fill, size = Size(endX, size.height), cornerRadius = r)
+            drawRoundRect(accent, size = Size(endX, size.height), cornerRadius = r, style = Stroke(2.dp.toPx()))
+            // The end handle.
+            drawRoundRect(accent, topLeft = Offset(endX - handlePx / 2, 0f), size = Size(handlePx, size.height), cornerRadius = CornerRadius(6.dp.toPx()))
+            drawRoundRect(
+                Color.Black.copy(alpha = 0.55f),
+                topLeft = Offset(endX - 1.5.dp.toPx(), size.height * 0.35f),
+                size = Size(3.dp.toPx(), size.height * 0.3f),
+                cornerRadius = CornerRadius(2.dp.toPx()),
+            )
+            if (playhead > 0f) {
+                val px = (endX - handlePx / 2) * playhead
+                drawRect(Color.White, topLeft = Offset(px - 1.dp.toPx(), 0f), size = Size(2.dp.toPx(), size.height))
             }
+        }
+        // "Photo · 0:30" inside the block, or just after its handle when the block is too short for it.
+        val density = LocalDensity.current
+        val style = MaterialTheme.typography.labelMedium
+        val measurer = rememberTextMeasurer()
+        val textPx = remember(label, style, density) { measurer.measure(label, style).size.width }
+        val neededPx = with(density) { (12.dp + 16.dp + 6.dp + 8.dp).toPx() } + textPx
+        val inside = endX - handlePx >= neededPx
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .then(
+                    if (inside) Modifier.padding(start = 12.dp)
+                    else Modifier.padding(start = with(density) { (endX + handlePx / 2).toDp() } + 10.dp),
+                ),
+        ) {
+            val tint = if (inside) Color.White else AuraTheme.colors.textSecondary
+            Icon(AuraIcons.Photo, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(label, style = style, color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

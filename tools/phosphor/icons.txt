@@ -90,3 +90,8 @@ crop regular
 frame-corners regular
 speaker-slash regular
 scissors regular
+music-note fill
+waveform fill
+crop fill
+high-definition regular
+high-definition fill

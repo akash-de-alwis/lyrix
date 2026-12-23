@@ -166,6 +166,14 @@ object AuraIcons {
     val FitFrame by lazy { ph(PhosphorPaths.FrameCornersRegular) }
     val SpeakerOff by lazy { ph(PhosphorPaths.SpeakerSlashRegular) }
     val Trim by lazy { ph(PhosphorPaths.ScissorsRegular) }
+    // Reel Studio tabs (outline = idle, filled = chosen, like the bottom bar).
+    val MusicNoteFilled by lazy { ph(PhosphorPaths.MusicNoteFill) }
+    val Waveform by lazy { ph(PhosphorPaths.WaveformRegular) }
+    val WaveformFilled by lazy { ph(PhosphorPaths.WaveformFill) }
+    val CropFilled by lazy { ph(PhosphorPaths.CropFill) }
+    /** "HD": the reel's resolution and file quality. */
+    val Quality by lazy { ph(PhosphorPaths.HighDefinitionRegular) }
+    val QualityFilled by lazy { ph(PhosphorPaths.HighDefinitionFill) }
     val Pin by lazy { ph(PhosphorPaths.PushPinRegular) }
     val Import by lazy { ph(PhosphorPaths.TrayArrowDownRegular) }
     val Backup by lazy { ph(PhosphorPaths.CloudArrowUpRegular) }
