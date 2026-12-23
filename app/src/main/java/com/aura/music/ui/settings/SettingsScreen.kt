@@ -41,8 +41,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -85,6 +83,8 @@ import com.aura.music.ui.components.AuraTextAction
 import androidx.compose.ui.semantics.selected
 import com.aura.music.ui.components.bouncyClickable
 import com.aura.music.ui.components.rememberHaptics
+import kotlin.math.roundToInt
+import com.aura.music.ui.components.AuraSlider
 import com.aura.music.ui.components.TopBarColumn
 import com.aura.music.ui.components.shimmer
 import com.aura.music.ui.player.EqualizerSheet
@@ -530,7 +530,6 @@ internal fun SwitchRow(
 /** Crossfade: 0 (off, gapless) to 12 seconds, one-second steps with a tick each. */
 @Composable
 private fun CrossfadeRow(seconds: Int, onChange: (Int) -> Unit) {
-    val haptics = rememberHaptics()
     Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             RowIcon(AuraIcons.Crossfade)
@@ -552,24 +551,21 @@ private fun CrossfadeRow(seconds: Int, onChange: (Int) -> Unit) {
                 )
             }
         }
-        Slider(
+        // The thin LYRIX slider, one mark per second; it ticks (haptic) as each second is passed.
+        val crossfadeLabel = stringResource(R.string.settings_crossfade)
+        val offText = stringResource(R.string.settings_off)
+        val resources = LocalContext.current.resources
+        AuraSlider(
             value = seconds.toFloat(),
             onValueChange = { v ->
-                val s = v.toInt().coerceIn(0, AppSettings.MAX_CROSSFADE_SECONDS)
-                if (s != seconds) {
-                    haptics.tick()
-                    onChange(s)
-                }
+                val s = v.roundToInt().coerceIn(0, AppSettings.MAX_CROSSFADE_SECONDS)
+                if (s != seconds) onChange(s)
             },
-            valueRange = 0f..AppSettings.MAX_CROSSFADE_SECONDS.toFloat(),
-            steps = AppSettings.MAX_CROSSFADE_SECONDS - 1,
-            colors = SliderDefaults.colors(
-                thumbColor = Color.White,
-                activeTrackColor = AuraTheme.colors.accentLine,
-                inactiveTrackColor = Color.White.copy(alpha = 0.14f),
-                activeTickColor = Color.White.copy(alpha = 0.5f),
-                inactiveTickColor = Color.White.copy(alpha = 0.25f),
-            ),
+            range = 0f..AppSettings.MAX_CROSSFADE_SECONDS.toFloat(),
+            label = crossfadeLabel,
+            valueText = { v -> v.roundToInt().let { if (it == 0) offText else resources.getString(R.string.settings_seconds, it) } },
+            marks = (0..AppSettings.MAX_CROSSFADE_SECONDS).map { it.toFloat() },
+            snap = { it.roundToInt().toFloat() },
             modifier = Modifier.padding(start = 46.dp),
         )
     }

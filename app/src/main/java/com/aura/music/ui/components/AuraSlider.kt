@@ -43,7 +43,8 @@ import com.aura.music.ui.theme.LocalReduceMotion
  * it; up/down moves are left to the page or sheet around it (scroll / close). Glides to a new
  * value set from outside (a preset, Reset). Screen readers can set it directly.
  *
- * Used by the Sound effects sheet's Fine-tune, the equaliser and the reel Studio. Do not use
+ * Used by the Sound effects sheet's Fine-tune, the equaliser, the reel Studio and Settings'
+ * crossfade. Do not use
  * Material's Slider (its tall thumb doesn't match).
  */
 @Composable

@@ -181,9 +181,11 @@ class ReelExporter(
             val watcher = ThermalWatch(context) { hot -> _state.update { if (it is ReelExportState.Running) it.copy(warm = hot) else it } }
             // Copying the video untouched can only start on a key frame: start there (a moment
             // earlier at most), and make the sound from the same moment so both stay together.
+            // If the key frame can't be found, the video is re-encoded instead (never a copy that
+            // starts on a frame that can't be shown on its own).
             val plan = if (wanted.keepOriginal && wanted.trimStartUs > 0) {
                 val key = withContext(Dispatchers.IO) { keyFrameAtOrBefore(Uri.parse(wanted.media.uri), wanted.trimStartUs) }
-                wanted.copy(trimStartUs = key)
+                if (key != null) wanted.copy(trimStartUs = key) else wanted.copy(keepOriginal = false)
             } else {
                 wanted
             }
@@ -358,6 +360,10 @@ class ReelExporter(
                     MediaItem.ClippingConfiguration.Builder()
                         .setStartPositionUs(plan.trimStartUs)
                         .setEndPositionUs(plan.trimStartUs + plan.lengthUs)
+                        // Original quality: the start was moved onto a key frame in start(). Media3
+                        // re-encodes any clip that doesn't start at 0 unless it is told this, so
+                        // without it "Original quality" was silently re-encoded (found 2026-12-23).
+                        .setStartsAtKeyFrame(setup.keptOriginal)
                         .build(),
                 )
                 .build()
@@ -408,6 +414,7 @@ class ReelExporter(
                         ReelEncoders.supportsAsIs(setup.codec, setup.width, setup.height, setup.fps),
                 )
                 .setLooper(Looper.getMainLooper())
+                .experimentalSetMaxFramesInEncoder(FRAMES_IN_ENCODER)
                 .addListener(object : Transformer.Listener {
                     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
                         if (cont.isActive) cont.resume(exportResult to fallbackNote)
@@ -447,7 +454,7 @@ class ReelExporter(
     }
 
     /** The video's key frame at or before [us] (where an untouched copy can begin). */
-    private fun keyFrameAtOrBefore(uri: Uri, us: Long): Long {
+    private fun keyFrameAtOrBefore(uri: Uri, us: Long): Long? {
         val extractor = android.media.MediaExtractor()
         return try {
             extractor.setDataSource(context, uri, null)
@@ -456,9 +463,9 @@ class ReelExporter(
             }
             extractor.selectTrack(track)
             extractor.seekTo(us, android.media.MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
-            extractor.sampleTime.takeIf { it >= 0 } ?: us
+            extractor.sampleTime.takeIf { it >= 0 && (extractor.sampleFlags and android.media.MediaExtractor.SAMPLE_FLAG_SYNC) != 0 }
         } catch (e: Exception) {
-            us
+            null
         } finally {
             extractor.release()
         }
@@ -510,6 +517,22 @@ class ReelExporter(
         private const val TAG = "AuraReel"
         private const val SoundShare = 0.12f
         private const val VideoShare = 0.84f
+
+        /**
+         * The video encoder may hold only ONE frame at a time (fix of 2026-12-23).
+         *
+         * Why: Media3 draws each frame into the encoder's input picture with the GPU, starting with
+         * a clear to black. Without a limit it draws ahead as fast as it can, and on the emulator
+         * the encoder was sometimes still copying a picture while the GPU cleared and redrew it:
+         * frames with a black lower part (a staircase with a diagonal edge = the two triangles of a
+         * half-drawn rectangle), at different frames on every run. Photo reels (one picture redrawn,
+         * nothing to wait for) showed 2–8 of their first 60 frames broken; video reels the same
+         * fault, less often (their decoder slows the drawing down). Pre-scaling the photo on the
+         * CPU did not help, Media3 1.11.2 did not help; with this limit Media3 draws the next frame
+         * only after the encoder has finished the previous one: 0 broken frames. Clean frames come
+         * out bit-identical to before. Unused when the video is copied untouched.
+         */
+        internal const val FRAMES_IN_ENCODER = 1
 
         /**
          * After an encoder failure: first the same size with H.264 on the other kind of encoder
