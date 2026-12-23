@@ -170,6 +170,12 @@ class AppGraph(context: Context) {
     /** Each song's measured loudness and the volume normaliser's shared state (Phase 11A). */
     val loudness: LoudnessRepository by lazy { LoudnessRepository(database.loudness()) }
 
+    /** Reel creator: songs made ready for a reel (download or a temporary copy), and the export itself. */
+    val reelMusic: com.aura.music.data.reel.ReelMusicRepository by lazy {
+        com.aura.music.data.reel.ReelMusicRepository(appContext, downloads, youtube, streamHttp, loudness) { network.online.value }
+    }
+    val reelExporter: com.aura.music.data.reel.ReelExporter by lazy { com.aura.music.data.reel.ReelExporter(appContext) }
+
     private val loudnessScan by lazy { LoudnessScanScheduler(appContext) }
 
     /**

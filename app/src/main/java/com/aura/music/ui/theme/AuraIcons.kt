@@ -157,6 +157,15 @@ object AuraIcons {
     /** Film strip: the app's animations. */
     val Animation by lazy { ph(PhosphorPaths.FilmStripRegular) }
     val PlayCircle by lazy { ph(PhosphorPaths.PlayCircleRegular) }
+
+    // Reel creator: a film slate = "make a video"; the rest say exactly what their step does.
+    val Reel by lazy { ph(PhosphorPaths.FilmSlateRegular) }
+    val Photo by lazy { ph(PhosphorPaths.ImageRegular) }
+    val VideoCamera by lazy { ph(PhosphorPaths.VideoCameraRegular) }
+    val Crop by lazy { ph(PhosphorPaths.CropRegular) }
+    val FitFrame by lazy { ph(PhosphorPaths.FrameCornersRegular) }
+    val SpeakerOff by lazy { ph(PhosphorPaths.SpeakerSlashRegular) }
+    val Trim by lazy { ph(PhosphorPaths.ScissorsRegular) }
     val Pin by lazy { ph(PhosphorPaths.PushPinRegular) }
     val Import by lazy { ph(PhosphorPaths.TrayArrowDownRegular) }
     val Backup by lazy { ph(PhosphorPaths.CloudArrowUpRegular) }

@@ -74,6 +74,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.aura.music.R
+import com.aura.music.domain.model.Song
 import com.aura.music.ui.library.NewPlaylistPage
 import com.aura.music.ui.components.AuraNotices
 import com.aura.music.ui.components.SheetStop
@@ -120,7 +121,7 @@ private fun bottomFade(height: Float, bar: Color): Brush {
  * mini-player just above the bottom bar that can grow into the full player.
  */
 @Composable
-fun AuraApp(onEditProfile: () -> Unit, onReplaySetup: () -> Unit) {
+fun AuraApp(onEditProfile: () -> Unit, onReplaySetup: () -> Unit, onMakeReel: (Song?) -> Unit = {}) {
     val navController = rememberNavController()
     val backStack by navController.currentBackStack.collectAsStateWithLifecycle()
     val currentTab = backStack.currentTab()
@@ -391,6 +392,7 @@ fun AuraApp(onEditProfile: () -> Unit, onReplaySetup: () -> Unit) {
                 onPlayNext = nowPlayingViewModel::playNext,
                 onAddToQueue = nowPlayingViewModel::addToQueue,
                 onStartRadio = nowPlayingViewModel::startRadio,
+                onMakeReel = { song -> onMakeReel(song) },
                 onGoToArtist = { name ->
                     sheet.close()
                     navigator.artist(name, null)
@@ -401,6 +403,7 @@ fun AuraApp(onEditProfile: () -> Unit, onReplaySetup: () -> Unit) {
                 CreateSheet(
                     onNewPlaylist = { newPlaylistOpen = true },
                     onImport = navigator.importer,
+                    onCreateReel = { onMakeReel(null) },
                     onDismiss = { createOpen = false },
                 )
             }

@@ -418,8 +418,12 @@ private fun Header(
     }
 }
 
+/**
+ * The sound pad, preset cards, Fine-tune sliders and "Apply to". Also used by the reel creator's
+ * Sound step, which has its own preset row ([showPresets] = false) and no "Apply to" ([showScope] = false).
+ */
 @Composable
-private fun EffectsControls(
+internal fun EffectsControls(
     settings: EffectSettings,
     enabled: Boolean,
     live: Boolean,
@@ -427,6 +431,8 @@ private fun EffectsControls(
     actions: SoundEffectsActions,
     stagger: StaggerState,
     onFineTuneOpened: () -> Unit,
+    showPresets: Boolean = true,
+    showScope: Boolean = true,
 ) {
     val haptics = rememberHaptics()
     val reduce = LocalReduceMotion.current
@@ -448,7 +454,7 @@ private fun EffectsControls(
     }
 
     // ── Preset cards ──
-    Column(Modifier.staggeredAppear(2, stagger).padding(top = 10.dp)) {
+    if (showPresets) Column(Modifier.staggeredAppear(2, stagger).padding(top = 10.dp)) {
         val cardScroll = rememberScrollState()
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -605,7 +611,7 @@ private fun EffectsControls(
     }
 
     // ── Apply to ──
-    Column(Modifier.staggeredAppear(4, stagger).padding(horizontal = 16.dp)) {
+    if (showScope) Column(Modifier.staggeredAppear(4, stagger).padding(horizontal = 16.dp)) {
         SmallLabel(stringResource(R.string.effects_apply_to), Modifier.padding(start = 4.dp, top = 14.dp, bottom = 8.dp))
         ScopeSwitch(scope = settings.scope, accent = accent(), enabled = enabled) { scope ->
             if (scope != settings.scope) {

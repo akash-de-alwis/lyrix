@@ -82,3 +82,11 @@ instagram-logo regular
 envelope-simple regular
 seal-check regular
 wrench regular
+# Reel creator
+film-slate regular
+image regular
+video-camera regular
+crop regular
+frame-corners regular
+speaker-slash regular
+scissors regular

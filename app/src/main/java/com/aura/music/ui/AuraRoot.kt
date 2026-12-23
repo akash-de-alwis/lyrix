@@ -31,13 +31,15 @@ import com.aura.music.ui.components.AuraNotices
 import com.aura.music.ui.components.AuraSnackbarHost
 import com.aura.music.ui.components.LocalNotices
 import com.aura.music.ui.profile.EditProfilePage
+import com.aura.music.ui.reel.ReelCreator
+import com.aura.music.domain.model.Song
 import com.aura.music.ui.profile.ProfileEditorViewModel
 import com.aura.music.ui.profile.SetupFlow
 import com.aura.music.ui.theme.AuraTheme
 import com.aura.music.ui.theme.LocalReduceMotion
 
 /** What fills the whole window. */
-private enum class RootScreen { App, FirstSetup, ReplaySetup, EditProfile }
+private enum class RootScreen { App, FirstSetup, ReplaySetup, EditProfile, Reel }
 
 /**
  * The outermost layer: the app itself, or one of the two things that cover it completely: the
@@ -58,14 +60,27 @@ fun AuraRoot(setupDone: Boolean, reduceMotion: Boolean) {
         editing++
         screen = target
     }
+    // The song a reel starts with ("Make a reel with this song"); kept across a restart.
+    var reelSong by rememberSaveable(stateSaver = SongSaver) { mutableStateOf<Song?>(null) }
+    val openReel = { song: Song? ->
+        reelSong = song
+        open(RootScreen.Reel)
+    }
 
     CompositionLocalProvider(LocalReduceMotion provides reduceMotion) {
         Box(Modifier.fillMaxSize().pageBackground()) {
             Crossfade(screen, animationSpec = tween(if (reduceMotion) 150 else 260), label = "root") { shown ->
                 if (shown == RootScreen.App) {
                     kept.SaveableStateProvider("app-$appRound") {
-                        AuraApp(onEditProfile = { open(RootScreen.EditProfile) }, onReplaySetup = { open(RootScreen.ReplaySetup) })
+                        AuraApp(
+                            onEditProfile = { open(RootScreen.EditProfile) },
+                            onReplaySetup = { open(RootScreen.ReplaySetup) },
+                            onMakeReel = openReel,
+                        )
                     }
+                } else if (shown == RootScreen.Reel) {
+                    val round = rememberSaveable { editing }
+                    ReelCreator(round, reelSong, onClose = { screen = RootScreen.App })
                 } else {
                     val round = rememberSaveable { editing }
                     Editor(round) { editor ->
@@ -93,6 +108,12 @@ fun AuraRoot(setupDone: Boolean, reduceMotion: Boolean) {
         }
     }
 }
+
+/** Saves a [Song] as plain values (it isn't Parcelable). */
+private val SongSaver = androidx.compose.runtime.saveable.Saver<Song?, List<Any?>>(
+    save = { song -> song?.let { listOf(it.id, it.title, it.artist, it.durationMs, it.artworkUrl) } ?: emptyList() },
+    restore = { v -> if (v.size < 5) null else Song(v[0] as String, v[1] as String, v[2] as String, v[3] as Long, v[4] as String?) },
+)
 
 /** Gives [content] its editor (the draft profile) and a place for its short messages. */
 @Composable

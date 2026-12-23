@@ -107,6 +107,7 @@ fun SongMenuHost(
     onAddToQueue: (Song) -> Unit,
     onGoToArtist: (String) -> Unit,
     onStartRadio: (Song) -> Unit,
+    onMakeReel: (Song) -> Unit = {},
 ) {
     val context = LocalContext.current
     val library = context.appGraph.library
@@ -191,6 +192,7 @@ fun SongMenuHost(
                     notices.show(radioMsg)
                 }
             })
+            AuraMenuRow(AuraIcons.Reel, stringResource(R.string.reel_make_with_song), onClick = { sheet.close { onMakeReel(song) } })
             if (song.artist.isNotBlank()) {
                 AuraMenuRow(AuraIcons.Person, stringResource(R.string.song_go_to_artist), enabled = online, onClick = {
                     sheet.close { onGoToArtist(primaryArtist(song.artist)) }

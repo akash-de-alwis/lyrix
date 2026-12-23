@@ -34,6 +34,11 @@ class NormalizerProcessor(
     private val config: NormalizerConfig,
     book: LoudnessBook,
     measures: Boolean,
+    /**
+     * The song this sound belongs to, when it doesn't come from a player's playlist (the reel
+     * creator renders one clip by itself, so there is no playlist to ask). Null = ask the flush.
+     */
+    private val fixedSongId: String? = null,
 ) : BaseAudioProcessor() {
 
     private val dsp = NormalizerDsp(config, book, measures)
@@ -108,6 +113,7 @@ class NormalizerProcessor(
 
     /** The song id of the playlist item the coming sound belongs to, or null if unknown. */
     private fun songIdOf(meta: AudioProcessor.StreamMetadata): String? {
+        if (fixedSongId != null) return fixedSongId
         val uid = meta.periodUid ?: return null
         val timeline = meta.timeline
         if (timeline.isEmpty) return null

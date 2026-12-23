@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reel creator (photo or video + a song → a video file). English only, like the rest of the app. -->
+<resources>
+    <string name="reel_channel">Reel exports</string>
+    <string name="reel_channel_hint">Shows progress while LYRIX makes a reel</string>
+    <string name="reel_notification_title">Exporting your reel</string>
+    <string name="reel_notification_starting">Getting ready…</string>
+    <string name="reel_percent">%1$d%%</string>
+    <string name="reel_notification_done">Reel saved</string>
+    <string name="reel_notification_done_text">It\'s in your gallery, in Movies/LYRIX</string>
+    <string name="reel_notification_failed">Your reel couldn\'t be made</string>
+    <string name="reel_notification_failed_text">Open LYRIX to see why and try again</string>
+
+    <!-- Flow -->
+    <string name="reel_step">Step %1$d of %2$d</string>
+    <string name="reel_close">Close the reel maker</string>
+    <string name="reel_change">Change</string>
+    <string name="reel_play_preview">Play</string>
+    <string name="reel_no_picker">This phone has no photo picker</string>
+    <string name="reel_trim_description">From %1$s to %2$s</string>
+
+    <!-- 1. Photo or video -->
+    <string name="reel_media_title">Pick a photo or video</string>
+    <string name="reel_media_text">One photo or one video. It stays exactly as it is: no filters or effects.</string>
+    <string name="reel_media_pick_title">Choose from your gallery</string>
+    <string name="reel_media_pick_text">LYRIX only sees the one you pick.</string>
+    <string name="reel_media_pick_button">Open gallery</string>
+    <string name="reel_media_change">Pick a different one</string>
+    <string name="reel_media_info_video">Video · %1$d × %2$d · %3$s fps · %4$s</string>
+    <string name="reel_media_info_photo">Photo · %1$d × %2$d</string>
+    <string name="reel_media_no_sound">no sound</string>
+    <string name="reel_media_too_big">This video is too big for this phone to work with. Try a smaller one (for example 1080p or 4K at 30 fps).</string>
+    <string name="reel_media_no_picture">This file has no picture LYRIX can use. Pick another one.</string>
+    <string name="reel_media_unreadable">This file couldn\'t be opened. Pick another one.</string>
+    <string name="reel_trim_summary">Keeps %1$s to %2$s (%3$s)</string>
+    <string name="reel_trim_max_hint">A reel can be up to 3 minutes long. Drag the handles to choose the part to keep.</string>
+
+    <!-- 2. Music -->
+    <string name="reel_music_title">Pick a song</string>
+    <string name="reel_music_text">Search, or choose from your own songs.</string>
+    <string name="reel_music_search">Search songs</string>
+    <string name="reel_music_keep">Keep the song I picked</string>
+    <string name="reel_music_now_playing">Playing now</string>
+    <string name="reel_music_liked">Liked</string>
+    <string name="reel_music_recent">Recently played</string>
+    <string name="reel_music_playlists">Playlists</string>
+    <string name="reel_music_downloaded">Downloaded</string>
+    <string name="reel_music_empty">Nothing here yet</string>
+    <string name="reel_music_no_results">No songs found</string>
+    <string name="reel_music_no_playlists">You have no playlists yet</string>
+    <string name="reel_music_search_failed">Search didn\'t work. Check your internet.</string>
+    <plurals name="reel_music_song_count">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+    <string name="reel_music_clip_title">Choose the part</string>
+    <string name="reel_music_clip_text">Pick where the music starts and how long the reel is.</string>
+    <string name="reel_music_fetching">Getting the song…</string>
+    <string name="reel_music_reading">Reading the song…</string>
+    <string name="reel_music_failed">This song couldn\'t be used. Try again or pick another one.</string>
+    <string name="reel_music_failed_offline">This song needs the internet (it isn\'t downloaded). Connect and try again, or pick a downloaded song.</string>
+    <string name="reel_music_clip_range">Uses %1$s to %2$s of the song</string>
+    <string name="reel_music_drag_hint">Drag or tap the waveform to move the part.</string>
+    <string name="reel_music_length">Reel length</string>
+    <string name="reel_music_length_photo">Up to %1$s</string>
+    <string name="reel_music_length_video">Up to %1$s (as long as your video part)</string>
+    <string name="reel_music_speed_note">This sound changes the speed: %1$s of the song plays in %2$s.</string>
+
+    <!-- 3. Sound -->
+    <string name="reel_sound_title">Choose the sound</string>
+    <string name="reel_sound_text">The same sounds as the player. Press Play on the picture to hear it.</string>
+    <string name="reel_sound_normal">Normal</string>
+    <string name="reel_sound_slowed">Slowed + reverb</string>
+    <string name="reel_sound_nightcore">Nightcore</string>
+    <string name="reel_sound_deep_bass">Deep bass</string>
+    <string name="reel_sound_8d">8D</string>
+    <string name="reel_sound_custom">Custom</string>
+    <string name="reel_sound_normal_hint">The song as it is.</string>
+    <string name="reel_sound_slowed_hint">Slower and lower, with a big room sound.</string>
+    <string name="reel_sound_nightcore_hint">Faster and higher.</string>
+    <string name="reel_sound_deep_bass_hint">Slower, with extra bass.</string>
+    <string name="reel_sound_8d_hint">The sound moves around your head (best with headphones).</string>
+    <string name="reel_sound_custom_hint">Set every slider yourself.</string>
+    <string name="reel_sound_normalize">Normalise volume</string>
+    <string name="reel_sound_normalize_hint">Same loudness as your other songs</string>
+    <string name="reel_sound_original">Video\'s own sound</string>
+    <string name="reel_sound_original_hint">Mix it quietly under the music</string>
+    <string name="reel_sound_original_volume">Video sound volume</string>
+    <string name="reel_sound_original_none">This video has no sound of its own.</string>
+
+    <!-- 4. Format -->
+    <string name="reel_format_title">Shape and quality</string>
+    <string name="reel_format_text">How the reel will look. The picture is only cropped or fitted, and scaled.</string>
+    <string name="reel_format_shape">Shape</string>
+    <string name="reel_aspect_story">9:16</string>
+    <string name="reel_aspect_portrait">4:5</string>
+    <string name="reel_aspect_square">1:1</string>
+    <string name="reel_aspect_original">Original</string>
+    <string name="reel_format_fill">Fill</string>
+    <string name="reel_format_fit">Fit</string>
+    <string name="reel_format_fill_hint">Fills the frame; the edges are cut off.</string>
+    <string name="reel_format_fit_hint">Shows the whole picture with black bars.</string>
+    <string name="reel_format_drag_hint">Drag the picture to choose what stays in the frame.</string>
+    <string name="reel_format_keep">Original quality</string>
+    <string name="reel_format_keep_hint">Keeps your video exactly as it is: no re-encoding, fastest</string>
+    <string name="reel_format_keep_unavailable">Original quality isn\'t possible for this video, so it will be re-encoded at high quality.</string>
+    <string name="reel_format_keep_needs_original">Original quality (no re-encoding) is only possible with the Original shape.</string>
+    <string name="reel_format_size">Resolution</string>
+    <string name="reel_format_no_size">This phone can\'t make a video from this file at any size.</string>
+    <string name="reel_format_size_limit">Only sizes this phone can make, and never bigger than your video.</string>
+    <string name="reel_format_codec">Video format</string>
+    <string name="reel_format_h264">H.264</string>
+    <string name="reel_format_hevc">HEVC</string>
+    <string name="reel_format_h264_hint">Plays everywhere.</string>
+    <string name="reel_format_hevc_hint">Smaller file at the same quality, but some older phones and apps can\'t play it.</string>
+    <string name="reel_format_summary">%1$d × %2$d · %3$s fps · about %4$s</string>
+    <string name="reel_format_summary_keep">%1$d × %2$d · %3$s fps · as your video</string>
+    <string name="reel_format_fps_capped">Your video is %1$d fps; the reel will be 60 fps.</string>
+    <string name="reel_format_photo_fps">A photo reel is 30 fps.</string>
+    <string name="reel_format_hdr_kept">Your HDR video stays HDR.</string>
+    <string name="reel_format_hdr_sdr">This phone can\'t save HDR video, so the reel will be in normal colours (SDR).</string>
+    <string name="reel_export">Export</string>
+    <string name="reel_no_space_title">Not enough space</string>
+    <string name="reel_no_space_text">Free up about %1$s on your phone, then try again.</string>
+    <string name="reel_no_space_try">Try again</string>
+
+    <!-- 5. Export -->
+    <string name="reel_exporting_title">Making your reel</string>
+    <string name="reel_stage_sound">Preparing the sound</string>
+    <string name="reel_stage_video">Making the video</string>
+    <string name="reel_stage_saving">Saving to your gallery</string>
+    <string name="reel_time_left">About %1$s left</string>
+    <string name="reel_time_working">Working out the time left…</string>
+    <string name="reel_warm">Your phone is warm, so this may take a little longer.</string>
+    <string name="reel_exporting_hint">You can leave LYRIX; it keeps going in the background.</string>
+    <string name="reel_done_title">Your reel is ready</string>
+    <string name="reel_done_info">%1$d × %2$d · %3$s · %4$s</string>
+    <string name="reel_saved_gallery">Saved to your gallery, in Movies/LYRIX</string>
+    <string name="reel_not_saved_gallery">It couldn\'t be saved to your gallery, but you can still share it.</string>
+    <string name="reel_done_sdr">Made in normal colours (SDR): this phone can\'t save HDR.</string>
+    <string name="reel_share">Share</string>
+    <string name="reel_share_title">Share reel</string>
+    <string name="reel_share_none">No app can share videos</string>
+    <string name="reel_another">Create another reel</string>
+    <string name="reel_done">Done</string>
+    <string name="reel_cancelled_title">Export stopped</string>
+    <string name="reel_cancelled_text">Nothing was saved. Your choices are kept.</string>
+    <string name="reel_back_to_settings">Back to settings</string>
+    <string name="reel_failed_title">The reel couldn\'t be made</string>
+    <string name="reel_failed_space">Your phone ran out of space. Free some up and try again.</string>
+    <string name="reel_failed_encoder">This phone\'s video maker stopped working. Try a lower resolution or H.264.</string>
+    <string name="reel_failed_encoder_retry">This phone\'s video maker stopped working. LYRIX can try again with %1$s.</string>
+    <string name="reel_retry_plain">%1$s, %2$s</string>
+    <string name="reel_retry_software">%1$s, %2$s, using the slower backup video maker</string>
+    <string name="reel_try_again_lower">Try again</string>
+    <string name="reel_failed_media">Your photo or video couldn\'t be read. Pick it again or try another one.</string>
+    <string name="reel_failed_song">The song couldn\'t be read. Pick it again or try another one.</string>
+    <string name="reel_failed_hot">Your phone got too hot, so LYRIX stopped. Let it cool down and try again.</string>
+    <string name="reel_failed_unknown">Something went wrong. Try again.</string>
+
+    <!-- Entry points -->
+    <string name="reel_create">Create reel</string>
+    <string name="reel_create_hint">A photo or video with a song</string>
+    <string name="reel_make_with_song">Make a reel with this song</string>
+</resources>

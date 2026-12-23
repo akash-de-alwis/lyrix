@@ -13,10 +13,25 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- Downloads keep going in the background, with a progress notification -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Reel creator: making a video is "media processing" on Android 15+. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+    <!-- Reel creator, Android 8 and 9 only: saving the reel into the gallery (Movies/LYRIX).
+         Newer phones save through MediaStore without any permission. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- In-app updates (Phase 10): lets LYRIX hand a new version to Android's installer.
          Android still asks the owner to confirm every install. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Reel creator: "Reel saved" opens the reel in the phone's video player. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="video/*" />
+        </intent>
+    </queries>
 
     <application
         android:name=".AuraApplication"
@@ -182,6 +197,23 @@
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/update_files" />
+        </provider>
+
+        <!-- Reel creator: keeps an export going when the app is left (progress + Cancel notification). -->
+        <service
+            android:name=".data.reel.ReelExportService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync|mediaProcessing" />
+
+        <!-- Reel creator: shares a finished reel that couldn't be put in the gallery (cache/reels/out only). -->
+        <provider
+            android:name=".data.reel.ReelFileProvider"
+            android:authorities="${applicationId}.reels"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/reel_files" />
         </provider>
 
         <!-- WorkManager's own service, which runs the download job with its notification.

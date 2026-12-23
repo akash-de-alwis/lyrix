@@ -39,6 +39,7 @@ import com.aura.music.ui.theme.AuraTheme
 fun CreateSheet(
     onNewPlaylist: () -> Unit,
     onImport: () -> Unit,
+    onCreateReel: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val haptics = rememberHaptics()
@@ -60,6 +61,15 @@ fun CreateSheet(
                 onClick = {
                     haptics.tap()
                     sheet.close(onImport)
+                },
+            )
+            CreateRow(
+                icon = AuraIcons.Reel,
+                title = stringResource(R.string.reel_create),
+                hint = stringResource(R.string.reel_create_hint),
+                onClick = {
+                    haptics.tap()
+                    sheet.close(onCreateReel)
                 },
             )
         }
